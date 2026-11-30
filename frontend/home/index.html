@@ -17,12 +17,12 @@
   <link rel="stylesheet" href="./home.css?v=6">
   <link rel="stylesheet" href="./styles/secciones.css?v=5">
   <link rel="stylesheet" href="./styles/fondo.css?v=26">
-  <link rel="stylesheet" href="./styles/animaciones.css?v=12">
+  <link rel="stylesheet" href="./styles/animaciones.css?v=13">
   <link rel="stylesheet" href="./styles/inicio.css?v=5">
   <link rel="stylesheet" href="./styles/adaptacion.css?v=1">
   <link rel="stylesheet" href="./styles/sobre-mi.css?v=19">
-  <link rel="stylesheet" href="./styles/proyectos.css?v=6">
-  <link rel="stylesheet" href="../shared/cyberpunk.css?v=72">
+<link rel="stylesheet" href="./styles/proyectos.css?v=28">
+<link rel="stylesheet" href="../shared/cyberpunk.css?v=84">
 </head>
 
 <body>
@@ -198,7 +198,6 @@
 
           <section class="skills-tools" aria-labelledby="tools-title">
             <header class="skills-section-heading">
-              <p class="skills-section-heading__eyebrow">Desarrollo y productividad</p>
               <h3 id="tools-title">Herramientas</h3>
             </header>
             <ul class="skills-list">
@@ -237,47 +236,53 @@
         </header>
         <div class="projects-carousel" role="region" aria-roledescription="carrusel" aria-label="Proyectos destacados">
           <div class="projects-track" id="projects-track" tabindex="0" aria-label="Desplaza para ver los proyectos">
+          <div class="project-slot">
           <article class="project-preview project-preview--noduvia" aria-labelledby="noduvia-title">
             <div class="project-preview__cover project-preview__cover--noduvia">
               <img src="./assets/tesavion.webp" loading="eager" decoding="async" alt="Icono de Noduvia">
             </div>
             <div class="project-preview__content">
               <h3 class="project-preview__title" id="noduvia-title">Noduvia</h3>
-              <p class="project-preview__description">Aplicación de escritorio sin conexión que reúne documentación, tickets y especificaciones SDD junto al código del proyecto.</p>
-              <ul class="project-preview__technologies" aria-label="Características principales">
-                <li>Tickets SDD</li><li>Mapa de código</li><li>Diagramas .nxd</li>
-              </ul>
+              <button class="project-preview__toggle" type="button" aria-expanded="false" aria-controls="noduvia-description" aria-labelledby="noduvia-title noduvia-toggle" hidden><span id="noduvia-toggle">Ver descripción</span></button>
+              <div class="project-preview__reveal" id="noduvia-description">
+                <p class="project-preview__description">Aplicación de escritorio que permite trabajar sin conexión y reúne documentación, tickets y especificaciones SDD junto al código del proyecto. Incluye un mapa de código y diagramas .nxd para explorar su estructura y mantener el contexto del desarrollo en un mismo espacio.</p>
+              </div>
               <a class="project-preview__link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ismamoralop%40gmail.com&amp;su=Informaci%C3%B3n+sobre+Noduvia" target="_blank" rel="noopener noreferrer">Hablemos del proyecto <span aria-hidden="true">↗</span></a>
             </div>
           </article>
+          </div>
 
+          <div class="project-slot">
           <article class="project-preview" aria-labelledby="trazuvia-title">
             <div class="project-preview__cover project-preview__cover--trazuvia">
               <img src="./assets/trazuvia.webp" loading="eager" decoding="async" alt="Icono de Trazuvia">
             </div>
             <div class="project-preview__content">
               <h3 class="project-preview__title" id="trazuvia-title">Trazuvia</h3>
-              <p class="project-preview__description">Editor visual para diseñar interfaces, wireframes y flujos mediante componentes, conectores, capas y grupos.</p>
-              <ul class="project-preview__technologies" aria-label="Características principales">
-                <li>Componentes y conectores</li><li>Exportación HTML/SVG/PNG/JSON</li><li>Guardado automático</li>
-              </ul>
+              <button class="project-preview__toggle" type="button" aria-expanded="false" aria-controls="trazuvia-description" aria-labelledby="trazuvia-title trazuvia-toggle" hidden><span id="trazuvia-toggle">Ver descripción</span></button>
+              <div class="project-preview__reveal" id="trazuvia-description">
+                <p class="project-preview__description">Editor visual para diseñar interfaces, wireframes y flujos mediante componentes, conectores, capas y grupos. Permite organizar las pantallas y sus relaciones sobre un lienzo, guardar los cambios automáticamente y exportar los diseños en HTML, SVG, PNG o JSON para compartirlos o continuar trabajando con ellos.</p>
+              </div>
               <a class="project-preview__link" href="https://github.com/Isma115/Trazuvia" target="_blank" rel="noopener noreferrer">Ver en Github <span aria-hidden="true">↗</span></a>
             </div>
           </article>
+          </div>
 
+          <div class="project-slot">
           <article class="project-preview" aria-labelledby="ada-title">
             <div class="project-preview__cover project-preview__cover--ada">
-              <img src="./assets/projects.svg" loading="eager" decoding="async" alt="Ilustración de Proyecto Ada">
+              <img src="./assets/ada-512.png" loading="eager" decoding="async" alt="Icono de Proyecto Ada">
             </div>
             <div class="project-preview__content">
               <h3 class="project-preview__title" id="ada-title">Proyecto Ada</h3>
-              <p class="project-preview__description">Asistente virtual modular basado en un modelo de lenguaje local para automatizar tareas y flujos cognitivos.</p>
-              <ul class="project-preview__technologies" aria-label="Características principales">
-                <li>LLM local</li><li>Control del ordenador</li><li>Voz y visión</li>
-              </ul>
+              <button class="project-preview__toggle" type="button" aria-expanded="false" aria-controls="ada-description" aria-labelledby="ada-title ada-toggle" hidden><span id="ada-toggle">Ver descripción</span></button>
+              <div class="project-preview__reveal" id="ada-description">
+                <p class="project-preview__description">Asistente personal para Windows que integra Claude Code, Codex y OpenCode para automatizar tareas, gestionar archivos e interactuar con aplicaciones mediante control visual del escritorio y herramientas MCP. Incluye chat flotante, voz y un modo Compañero que observa la pantalla y ofrece orientación. Su app Android permite enviar tareas, recibir resultados y autorizar acciones del PC, con sesiones y memoria persistentes.</p>
+              </div>
               <a class="project-preview__link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ismamoralop%40gmail.com&amp;su=Informaci%C3%B3n+sobre+Proyecto+Ada" target="_blank" rel="noopener noreferrer">Hablemos del proyecto <span aria-hidden="true">↗</span></a>
             </div>
           </article>
+          </div>
 
           </div>
         </div>
@@ -299,8 +304,7 @@
               <img class="experience-card__logo experience-card__logo--hidralab" loading="eager" decoding="async" src="./assets/hidralab-logo.svg" alt="HIDRALAB" width="193" height="44">
               <p class="experience-card__meta">
                 Programador Full Stack<br>
-                Ene 2025 – Oct 2026<br>
-                Híbrido · Jornada completa
+                Ene 2025 – Oct 2026
               </p>
             </header>
             <ul class="experience-card__description experience-card__list">
@@ -316,8 +320,7 @@
               <img class="experience-card__logo experience-card__logo--myeg" loading="eager" decoding="async" src="./assets/myeg-logo.png" alt="MYEG Soluciones Informáticas" width="125" height="48">
               <p class="experience-card__meta">
                 Desarrollador de Aplicaciones<br>
-                Mar – Jul 2023<br>
-                Presencial · Prácticas
+                Mar – Jul 2023
               </p>
             </header>
             <ul class="experience-card__description experience-card__list">
@@ -372,7 +375,8 @@
   <script src="./scripts/fondo.js?v=12"></script>
   <script src="./scripts/secciones.js?v=15"></script>
   <script src="./scripts/sobre-mi.js?v=3"></script>
-  <script src="./scripts/proyectos.js"></script>
+  <script src="./scripts/proyectos.js?v=8"></script>
+  <script src="./scripts/iconos-color.js?v=3"></script>
   <script src="./scripts/codigo-fondo.js?v=5"></script>
   <script src="../shared/hologram.js?v=3"></script>
 </body>

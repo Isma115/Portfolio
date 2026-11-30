@@ -7,6 +7,10 @@
 - region Componente Home | Seccion | Proyectos
 - region Componente Home | Estilos | Carrusel de proyectos
 - region Componente Home | Funcionalidad | Carrusel de proyectos
+- region Componente Home | Estilos | Seleccion de proyectos
+- region Componente Home | Funcionalidad | Seleccion de proyectos
+- region Componente Home | Funcionalidad | Expansion independiente de proyectos
+- Selección exclusiva por clic o teclado: muestra la descripción y la luz del proyecto elegido, y atenúa los otros dos al 50 %. Un segundo clic cierra la selección. Funciona también en móvil y conserva la acción de los enlaces externos.
 - Carrusel desplazable para Noduvia, Trazuvia y Ada, con descripciones y enlaces existentes. Sin JavaScript se muestran todas las tarjetas. Fondos SVG estáticos propios: agentes y fábrica de software, interfaces y diagramas de flujo, y circuitos con voz, respectivamente.
 
 ## Vista Home: presentacion principal

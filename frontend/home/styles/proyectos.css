@@ -1,4 +1,9 @@
 ﻿/* region Componente Home | Estilos | Carrusel de proyectos */
+.portfolio-container > .section-projects { padding-bottom: 128px; }
+@media (min-width: 1001px) {
+  /* La reserva de las descripciones puede alargar la sección más allá de la pantalla. */
+  .section-projects > .scroll-indicator { bottom: max(20px, calc(100% - 100vh + 20px)); }
+}
 .section-projects .section-content {
   width: min(1400px, 100%);
   max-width: none;
@@ -24,18 +29,25 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 18px;
 }
+/* En escritorio las tres tarjetas se ven en una sola fila (dos columnas en pantallas medianas). */
 .projects-carousel.is-enhanced .projects-track {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  overflow: visible;
+}
+@media (max-width: 1000px) {
+  .projects-carousel.is-enhanced .projects-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .projects-track::-webkit-scrollbar { display: none; }
 .projects-track:focus-visible { outline: 2px solid #63dbe8; outline-offset: 4px; }
+.project-slot { position: relative; min-width: 0; }
 .project-preview {
+  position: relative;
+  transition: box-shadow 250ms ease;
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -45,8 +57,7 @@
   /* El recorte de .section-content limita el fondo que puede difuminarse. */
 }
 .projects-carousel.is-enhanced .project-preview {
-  flex: 0 0 var(--slide-width);
-  scroll-snap-align: start;
+  flex: none;
 }
 .project-preview__cover {
   position: relative;
@@ -66,13 +77,9 @@
   object-fit: contain;
   filter: drop-shadow(0 0 22px rgba(78, 206, 226, 0.2));
 }
-.project-preview__content { display: flex; flex: 1; flex-direction: column; gap: 14px; padding: clamp(22px, 3vw, 34px); }
+.project-preview__content { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 14px; padding: clamp(22px, 3vw, 34px); text-align: center; }
 .project-preview__title { margin: 0; color: #f8f9fc; font-size: clamp(1.45rem, 2vw, 2rem); line-height: 1.15; }
 .project-preview__description { margin: 0; color: #c8d1dd; line-height: 1.6; }
-.project-preview__technologies { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.project-preview__technologies li { padding: 7px 10px; background: rgba(65, 120, 147, 0.15); color: #c9d7e5; font-size: 0.78rem; }
-.project-preview--noduvia .project-preview__technologies { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.project-preview--noduvia .project-preview__technologies li { padding: 7px 6px; overflow-wrap: anywhere; }
 /* Mismo lenguaje visual que los botones de Sobre mi (.about-actions a). */
 .project-preview__link {
   position: relative;
@@ -81,7 +88,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  align-self: flex-start;
+  align-self: stretch;
+  width: 100%;
   gap: 20px;
   min-height: 48px;
   margin-top: auto;
@@ -135,5 +143,69 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .projects-carousel.is-enhanced .projects-track { scroll-behavior: auto; }
+}
+/* endregion */
+
+/* region Componente Home | Estilos | Seleccion de proyectos */
+.project-preview--noduvia { --project-glow: 191, 137, 255; }
+.project-preview:has(.project-preview__cover--trazuvia) { --project-glow: 123, 168, 255; }
+.project-preview:has(.project-preview__cover--ada) { --project-glow: 111, 240, 216; }
+.projects-track .project-preview { transition: background-color 350ms ease, box-shadow 550ms ease, opacity 350ms ease; }
+.project-preview.is-selected {
+  z-index: 1;
+  box-shadow:
+    0 0 0 1px rgba(var(--project-glow), 0.85),
+    0 0 28px 6px rgba(var(--project-glow), 0.55),
+    0 12px 65px 16px rgba(var(--project-glow), 0.4),
+    0 20px 100px 24px rgba(var(--project-glow), 0.22);
+}
+.projects-track:has(.is-selected) .project-preview:not(.is-selected) { opacity: 0.5; }
+@media (hover: hover) and (pointer: fine) {
+  .projects-track .project-preview:hover:not(.is-selected) {
+    background-color: rgba(var(--project-glow), 0.16);
+    box-shadow:
+      0 0 0 1px rgba(var(--project-glow), 0.7),
+      0 0 25px 5px rgba(var(--project-glow), 0.35),
+      0 12px 60px 12px rgba(var(--project-glow), 0.25);
+  }
+  .project-slot:has(.project-preview:hover) { z-index: 2; }
+}
+/* Sin texto visible: el boton sigue siendo el area clicable y accesible de la tarjeta. */
+.project-preview__toggle { height: 0; margin: -14px 0 0; padding: 0; border: 0; background: none; color: transparent; font-size: 0; cursor: pointer; }
+.project-preview__toggle::after { position: absolute; inset: 0; z-index: 1; content: ""; }
+.project-preview:has(.project-preview__toggle:focus-visible) { outline: 2px solid #63dbe8; outline-offset: 4px; }
+.project-preview__link { z-index: 2; }
+.projects-carousel.is-selectable .project-preview__reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 350ms cubic-bezier(0.22, 1, 0.36, 1), visibility 350ms;
+}
+.projects-carousel.is-selectable .project-preview.is-selected .project-preview__reveal { grid-template-rows: 1fr; visibility: visible; }
+.projects-carousel.is-selectable .project-preview__description {
+  min-height: 0;
+  overflow: hidden;
+}
+/* Primero se abre la tarjeta (500 ms) y despues cada palabra aparece entera, una tras otra, con fade in. */
+.projects-carousel.is-selectable .project-preview__word {
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+.projects-carousel.is-selectable .project-preview.is-selected .project-preview__word {
+  opacity: 1;
+  transition: opacity 110ms ease-out calc(300ms + var(--word-index, 0) * 28ms);
+}
+@media (hover: hover) and (pointer: fine) {
+  .projects-track { align-items: stretch; }
+  .project-slot.is-anchored { min-height: var(--project-expanded-height); }
+  .project-slot.is-anchored > .project-preview { position: absolute; top: 0; left: 0; width: 100%; }
+  .project-slot:has(.project-preview.is-selected) { z-index: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .projects-track .project-preview,
+  .projects-carousel.is-selectable .project-preview__reveal,
+  .projects-carousel.is-selectable .project-preview.is-selected .project-preview__reveal { transition: none; }
+  .projects-carousel.is-selectable .project-preview__word,
+  .projects-carousel.is-selectable .project-preview.is-selected .project-preview__word { transition: none; }
 }
 /* endregion */
