@@ -1,0 +1,167 @@
+/* region Componente Home | Estilos | Experiencia y tecnologias ampliadas */
+.section-profile > .section-content {
+  width: min(1440px, 100%);
+  max-width: none;
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+}
+.section-profile .section-content.is-title-glitching h2 { animation: none; }
+.section-profile .experience-template { gap: 20px; }
+.section-profile .experience-card {
+  display: grid;
+  grid-template-columns: minmax(190px, 24%) minmax(0, 1fr);
+  padding: 0;
+}
+.section-profile .experience-card__header {
+  min-height: 0;
+  padding: 26px;
+  gap: 12px;
+  align-content: start;
+}
+.section-profile .experience-card__company {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--experience-meta);
+}
+.section-profile .experience-card__logo { max-width: 210px; max-height: 52px; }
+.section-profile .experience-card__meta { font-size: 0.95rem; line-height: 1.65; }
+.experience-card__body { min-width: 0; padding: 26px 32px; }
+.experience-summary {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 22px;
+  color: #c8d1dd;
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  line-height: 1.7;
+}
+.experience-summary li::marker { color: var(--experience-meta); }
+.section-profile .experience-card__description {
+  padding: 0;
+  margin: 20px 0 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.profile-details { margin-top: 20px; }
+.profile-details summary {
+  width: fit-content;
+  padding: 12px 0;
+  color: var(--cyber-cyan);
+  font-size: 1.02rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.profile-details summary:hover { color: #fff; }
+.profile-details summary:focus-visible { outline: 2px solid var(--cyber-cyan); outline-offset: 4px; }
+.profile-details[open] > summary { color: #fff; }
+
+.section-profile .skills-specialties {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 2.4vw, 36px);
+  padding: 0;
+}
+.section-profile .skills-group,
+.section-profile .skills-group + .skills-group {
+  grid-column: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.section-profile .skills-group__title { margin: 0 0 18px; font-size: clamp(1.05rem, 1.4vw, 1.3rem); }
+.section-profile .skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0;
+}
+.section-profile .skills-list li {
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  background: rgba(101, 229, 237, 0.06);
+  font-size: clamp(0.92rem, 1.05vw, 1rem);
+  line-height: 1.4;
+}
+.section-profile .skills-list li::after { content: none; }
+.section-profile .skill-icon { width: 22px; height: 22px; flex-basis: 22px; }
+.section-profile .skills-tools {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  background: none;
+  overflow: visible;
+}
+.skills-tools__content { padding: 4px 0 0; }
+.skills-tools__content h3 { margin: 22px 0 14px; font-size: 1.05rem; color: var(--muted); }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 700px) {
+  .section-profile .experience-card { grid-template-columns: minmax(0, 1fr); }
+  .section-profile .experience-card__header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 16px;
+    padding: 16px;
+  }
+  .section-profile .experience-card__logo { max-width: 100%; }
+  .section-profile .experience-card__company { grid-column: 1; }
+  .section-profile .experience-card__meta { grid-column: 2; grid-row: 1 / span 2; }
+  .experience-card__body { padding: 16px; }
+  .section-profile .skills-specialties { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+/* endregion */
+
+/* region Componente Home | Estilos | Contacto ampliado */
+.footer-contact {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  width: min(1080px, 100%);
+  margin: 0 auto;
+}
+.footer-contact__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 150px;
+  padding: 26px 24px;
+  border: 1px solid var(--line);
+  background: rgba(8, 12, 18, 0.45);
+  color: #c8d1dd;
+  font-size: 1.12rem;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 220ms ease, background 220ms ease, transform 220ms ease;
+}
+.footer-contact__link:hover { color: #fff; border-color: var(--section-accent-end); background: rgba(10, 14, 20, 0.65); transform: translateY(-3px); }
+.footer-contact__link:focus-visible { outline: 2px solid var(--cyber-cyan); outline-offset: 4px; }
+.footer-contact__icon { width: 40px; height: 40px; }
+.footer-contact__label { font-family: var(--cyber-mono); }
+.footer-contact__value { display: none; }
+.footer-contact__link[href^="mailto:"] .footer-contact__label { display: none; }
+.footer-contact__link[href^="mailto:"] .footer-contact__value { display: inline; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .footer-contact { grid-template-columns: 1fr; gap: 16px; width: min(460px, 100%); }
+  .footer-contact__link {
+    flex-direction: row;
+    justify-content: flex-start;
+    min-height: 68px;
+    padding: 18px 24px;
+    text-align: left;
+  }
+  .footer-contact__icon { width: 28px; height: 28px; }
+}
+/* endregion */

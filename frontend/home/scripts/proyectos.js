@@ -76,21 +76,3 @@ if (typeof document.createElement === "function") {
   });
 }
 // endregion
-
-// region Componente Home | Funcionalidad | Expansion independiente de proyectos
-if (typeof ResizeObserver !== "undefined") {
-  document.querySelectorAll(".project-slot").forEach((slot) => {
-    const card = slot.querySelector(".project-preview");
-    const reveal = card.querySelector(".project-preview__reveal");
-    const anchor = () => {
-      // Reserva la altura completa para que la tarjeta no invada el título ni la flecha.
-      const expandedHeight = card.offsetHeight - reveal.offsetHeight + reveal.firstElementChild.scrollHeight;
-      slot.style.setProperty("--project-expanded-height", `${expandedHeight}px`);
-      slot.classList.add("is-anchored");
-    };
-    const observer = new ResizeObserver(anchor);
-    observer.observe(card);
-    anchor();
-  });
-}
-// endregion

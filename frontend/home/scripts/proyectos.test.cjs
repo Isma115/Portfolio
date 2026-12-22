@@ -34,45 +34,6 @@ assert.equal(prevented, 3);
 vm.runInNewContext(source, { document: { querySelector: () => null } });
 console.log("Project carousel initialization, wheel units and native gestures passed.");
 
-// region Tests Home | Expansion independiente de proyectos
-const reveal = { offsetHeight: 0, firstElementChild: { scrollHeight: 180 } };
-const card = { offsetHeight: 300, querySelector: () => reveal };
-let height;
-let resize;
-let anchored = false;
-const slot = {
-  querySelector: () => card,
-  style: { setProperty: (name, value) => {
-    assert.equal(name, "--project-expanded-height");
-    height = value;
-  } },
-  classList: { add: name => { assert.equal(name, "is-anchored"); anchored = true; } },
-};
-vm.runInNewContext(source, {
-  document: { querySelector: () => null, querySelectorAll: () => [slot] },
-  ResizeObserver: class {
-    constructor(callback) { resize = callback; }
-    observe(target) { assert.equal(target, card); }
-  },
-});
-assert.ok(anchored);
-assert.equal(height, "480px", "Reserve the full description height before hovering to protect the section arrow");
-card.offsetHeight = 480;
-reveal.offsetHeight = 180;
-resize();
-assert.equal(height, "480px", "Expanding one card must not change its reserved space");
-card.offsetHeight = 540;
-reveal.offsetHeight = 200;
-reveal.firstElementChild.scrollHeight = 200;
-resize();
-assert.equal(height, "540px", "The reserved space must adapt to wrapping and viewport changes");
-card.offsetHeight = 340;
-reveal.offsetHeight = 0;
-resize();
-assert.equal(height, "540px");
-console.log("Independent project expansion: stable slot, responsive sizing and collapse passed.");
-// endregion
-
 // region Tests Home | Seleccion de proyectos
 const projects = Array.from({ length: 3 }, () => {
   const state = new Set();

@@ -1,11 +1,6 @@
 ﻿/* region Componente Home | Estilos | Carrusel de proyectos */
-.portfolio-container > .section-projects { padding-bottom: 128px; }
-@media (min-width: 1001px) {
-  /* La reserva de las descripciones puede alargar la sección más allá de la pantalla. */
-  .section-projects > .scroll-indicator { bottom: max(20px, calc(100% - 100vh + 20px)); }
-}
 .section-projects .section-content {
-  width: min(1400px, 100%);
+  width: min(1200px, 100%);
   max-width: none;
   opacity: 1;
   transform: none;
@@ -79,8 +74,15 @@
 }
 .project-preview__content { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 14px; padding: clamp(22px, 3vw, 34px); text-align: center; }
 .project-preview__title { margin: 0; color: #f8f9fc; font-size: clamp(1.45rem, 2vw, 2rem); line-height: 1.15; }
-.project-preview__description { margin: 0; color: #c8d1dd; line-height: 1.6; }
-/* Mismo lenguaje visual que los botones de Sobre mi (.about-actions a). */
+.project-preview__description { margin: 0; color: #c8d1dd; font-size: clamp(1rem, 1.25vw, 1.18rem); line-height: 1.65; }
+/* Icono a la izquierda del texto del enlace, en gris. */
+.project-preview__link-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  filter: grayscale(1) brightness(0.68);
+}
+/* Mismo lenguaje visual que los enlaces de la presentación. */
 .project-preview__link {
   position: relative;
   isolation: isolate;
@@ -90,16 +92,16 @@
   justify-content: center;
   align-self: stretch;
   width: 100%;
-  gap: 20px;
-  min-height: 48px;
+  gap: 14px;
+  min-height: 60px;
   margin-top: auto;
-  padding: 12px 20px;
+  padding: 16px 24px;
   border: 0;
   border-radius: 0;
   /* Sin backdrop-filter: no tenia efecto visible dentro de .section-content (backdrop root) */
   background: rgba(15, 49, 71, 0.22);
   color: #e5edf5;
-  font: 600 0.78rem/1.2 ui-monospace, Consolas, monospace;
+  font: 600 0.95rem/1.2 ui-monospace, Consolas, monospace;
   letter-spacing: 0.06em;
   text-decoration: none;
   text-transform: uppercase;
@@ -126,7 +128,7 @@
 @media (max-width: 650px) {
   .projects-header { margin-bottom: 30px; }
   .projects-track { grid-template-columns: 1fr; --slide-width: 100%; }
-  /* En móvil no hay carrusel: las dos tarjetas se apilan y se leen con el scroll normal de la página. */
+  /* En móvil las tarjetas se apilan y se leen con el scroll normal de la página. */
   .projects-carousel.is-enhanced .projects-track {
     display: grid;
     grid-template-columns: 1fr;
@@ -197,8 +199,6 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .projects-track { align-items: stretch; }
-  .project-slot.is-anchored { min-height: var(--project-expanded-height); }
-  .project-slot.is-anchored > .project-preview { position: absolute; top: 0; left: 0; width: 100%; }
   .project-slot:has(.project-preview.is-selected) { z-index: 1; }
 }
 @media (prefers-reduced-motion: reduce) {

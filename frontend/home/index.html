@@ -15,14 +15,15 @@
   <link rel="preload" href="../shared/fonts/chakra-petch-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../shared/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./home.css?v=6">
-  <link rel="stylesheet" href="./styles/secciones.css?v=5">
+  <link rel="stylesheet" href="./styles/secciones.css?v=9">
   <link rel="stylesheet" href="./styles/fondo.css?v=26">
   <link rel="stylesheet" href="./styles/animaciones.css?v=13">
   <link rel="stylesheet" href="./styles/inicio.css?v=5">
   <link rel="stylesheet" href="./styles/adaptacion.css?v=1">
-  <link rel="stylesheet" href="./styles/sobre-mi.css?v=19">
-<link rel="stylesheet" href="./styles/proyectos.css?v=28">
-<link rel="stylesheet" href="../shared/cyberpunk.css?v=84">
+<link rel="stylesheet" href="./styles/proyectos.css?v=32">
+<link rel="stylesheet" href="../shared/cyberpunk.css?v=87">
+  <link rel="stylesheet" href="./styles/presentacion.css?v=7">
+  <link rel="stylesheet" href="./styles/perfil.css?v=4">
 </head>
 
 <body>
@@ -85,8 +86,7 @@
   </button>
 
   <nav class="portfolio-top-menu" aria-label="Secciones del portfolio">
-    <button class="top-menu__item is-active" type="button" data-section="home">Inicio</button>
-    <button class="top-menu__item" type="button" data-section="about">Sobre mi</button>
+    <button class="top-menu__item is-active" type="button" data-section="home" aria-current="location">Inicio</button>
     <button class="top-menu__item" type="button" data-section="skills">Tecnologías y herramientas</button>
     <button class="top-menu__item" type="button" data-section="projects">Proyectos</button>
     <button class="top-menu__item" type="button" data-section="experience">Experiencia</button>
@@ -96,110 +96,88 @@
 
   <!-- region Componente Home | Codigo de Componente | Documento principal -->
   <main class="portfolio-container">
-    <!-- region Componente Home | Seccion | Hero central -->
+    <!-- region Componente Home | Seccion | Presentacion unificada -->
     <section id="home" class="section-home" aria-labelledby="home-title">
-      <div class="hero-center" aria-label="Presentacion principal">
-        <h1 id="home-title" class="hero-center__name" data-title="Ismael Moraleda López" aria-label="Ismael Moraleda López">
-          <span class="hero-center__name-word" style="--word-delay:0ms">Ismael</span>
-          <span class="hero-center__name-word" style="--word-delay:180ms">Moraleda</span>
-          <span class="hero-center__name-word" style="--word-delay:360ms">López</span>
-        </h1>
-        <p class="hero-center__subtitle">
-          <span class="hero-center__typewriter">Desarrollador Fullstack</span>
-        </p>
-        <nav class="hero-contact" aria-label="Contacto de Ismael Moraleda López">
-          <a class="hero-contact__link" href="https://www.linkedin.com/in/ismamoralop" target="_blank" rel="noopener noreferrer" aria-label="Perfil de LinkedIn de Ismael Moraleda López" title="LinkedIn"><img src="../shared/icons/linkedin.svg" alt="" aria-hidden="true"></a>
-          <a class="hero-contact__link" href="mailto:ismamoralop@gmail.com" aria-label="Enviar correo a Ismael Moraleda López" title="Gmail"><img src="../shared/icons/gmail.svg" alt="" aria-hidden="true"></a>
-          <a class="hero-contact__link" href="https://github.com/Isma115" target="_blank" rel="noopener noreferrer" aria-label="Perfil de GitHub de Ismael Moraleda López" title="GitHub"><img src="../shared/icons/github.svg" alt="" aria-hidden="true"></a>
-        </nav>
-      </div>
-      <div class="scroll-indicator scroll-indicator--home" aria-hidden="true">
-        <span class="scroll-indicator__arrow"></span>
-      </div>
-    </section>
-    <!-- endregion -->
-
-    <!-- region Componente Home | Seccion | Sobre mi -->
-    <section id="about" class="section-about" aria-labelledby="about-title">
-      <div class="about-layout no-glitch">
-        <header class="about-header">
-          <h2 id="about-title">Sobre mí</h2>
-        </header>
-
-        <div class="about-content">
-          <div class="about-photo">
-            <img src="./assets/profile-transparent.webp" srcset="./assets/profile-transparent-640.webp 640w, ./assets/profile-transparent.webp 1269w" sizes="(max-width: 900px) 160px, 280px" width="1269" height="1239" decoding="async" alt="Foto de Ismael Moraleda López">
+      <div id="about" class="presentation-layout">
+        <div class="hero-center">
+          <h1 id="home-title" class="hero-center__name" data-title="Ismael Moraleda López" aria-label="Ismael Moraleda López">
+            <span class="hero-center__name-word" style="--word-delay:0ms">Ismael</span>
+            <span class="hero-center__name-word" style="--word-delay:180ms">Moraleda</span>
+            <span class="hero-center__name-word" style="--word-delay:360ms">López</span>
+          </h1>
+          <p class="hero-center__subtitle"><span class="hero-center__typewriter">Desarrollador Fullstack</span></p>
+          <div class="presentation-description">
+            <p>Construyo aplicaciones y servicios modulares que resuelven problemas reales.</p>
+            <p class="presentation-education">Grado Superior en Desarrollo de Aplicaciones Multiplataforma · Especialización en IA y Big Data</p>
           </div>
-          <h3>Soy <span>Ismael</span> <span>Moraleda López</span></h3>
-          <div class="about-content__description">
-            <p>Desarrollador Fullstack. Construyo aplicaciones y servicios modulares que resuelven problemas reales.</p>
-            <p>Grado Superior en Desarrollo de Aplicaciones Multiplataforma · Especialización en IA y Big Data</p>
-          </div>
-          <div class="about-actions">
+          <div class="presentation-actions">
             <a href="#projects">Ver proyectos <span aria-hidden="true">→</span></a>
-            <a href="#skills">Ver tecnologías <span aria-hidden="true">↗</span></a>
-            <a href="#contact">Contactar <span aria-hidden="true">✉</span></a>
+            <a href="#contact">Contactar <span aria-hidden="true">↗</span></a>
           </div>
+          <nav class="hero-contact" aria-label="Contacto de Ismael Moraleda López">
+            <a class="hero-contact__link" href="https://www.linkedin.com/in/ismamoralop" target="_blank" rel="noopener noreferrer" aria-label="Perfil de LinkedIn de Ismael Moraleda López" title="LinkedIn"><img src="../shared/icons/linkedin.svg" alt="" aria-hidden="true"></a>
+            <a class="hero-contact__link" href="mailto:ismamoralop@gmail.com" aria-label="Enviar correo a Ismael Moraleda López" title="Gmail"><img src="../shared/icons/gmail.svg" alt="" aria-hidden="true"></a>
+            <a class="hero-contact__link" href="https://github.com/Isma115" target="_blank" rel="noopener noreferrer" aria-label="Perfil de GitHub de Ismael Moraleda López" title="GitHub"><img src="../shared/icons/github.svg" alt="" aria-hidden="true"></a>
+          </nav>
+        </div>
+        <div class="presentation-photo">
+          <img src="./assets/profile-transparent.webp" srcset="./assets/profile-transparent-640.webp 640w, ./assets/profile-transparent.webp 1269w" sizes="(max-width: 700px) 150px, 280px" width="1269" height="1239" decoding="async" alt="Foto de Ismael Moraleda López">
         </div>
       </div>
-      <div class="scroll-indicator section-scroll-indicator" aria-hidden="true">
-        <span class="scroll-indicator__arrow"></span>
-      </div>
+      <a class="scroll-indicator section-scroll-indicator is-ready" href="#skills" aria-label="Ir a Tecnologías y herramientas">
+        <span class="scroll-indicator__arrow" aria-hidden="true"></span>
+      </a>
     </section>
     <!-- endregion -->
 
-    <!-- region Componente Home | Seccion | Stack y herramientas -->
-    <section id="skills" class="section-skills" aria-labelledby="skills-title">
+    <!-- region Componente Home | Seccion | Tecnologias y herramientas compactas -->
+    <section id="skills" class="section-skills section-profile" aria-labelledby="skills-title">
       <div class="section-content">
         <h2 id="skills-title">Tecnologías y herramientas</h2>
-        <div class="skills-template" aria-label="Tecnologías y herramientas de trabajo">
-          <section class="skills-stack" aria-labelledby="skills-title">
-            <div class="skills-specialties">
-              <article class="skills-group">
-                <h3 class="skills-group__title">Frontend y móvil</h3>
-                <ul class="skills-list">
-                  <li data-skill="JavaScript"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/javascript.svg" alt="" aria-hidden="true">JavaScript</li>
-                  <li data-skill="React.js"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/react.svg" alt="" aria-hidden="true">React.js</li>
-                  <li data-skill="Flutter"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/flutter.svg" alt="" aria-hidden="true">Flutter</li>
-                  <li data-skill="Android"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/android.svg" alt="" aria-hidden="true">Android</li>
-                  <li data-skill="iOS"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/apple.svg" alt="" aria-hidden="true">iOS</li>
-                  <li data-skill="Swift"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/swift.svg" alt="" aria-hidden="true">Swift</li>
-                  <li data-skill="HTML5"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/html5.svg" alt="" aria-hidden="true">HTML5</li>
-                  <li data-skill="CSS3"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/css.svg" alt="" aria-hidden="true">CSS3</li>
-                </ul>
-              </article>
+        <div class="skills-specialties">
+          <article class="skills-group">
+            <h3 class="skills-group__title">Frontend y móvil</h3>
+            <ul class="skills-list">
+              <li data-skill="JavaScript"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/javascript.svg" alt="" aria-hidden="true">JavaScript</li>
+              <li data-skill="React.js"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/react.svg" alt="" aria-hidden="true">React.js</li>
+              <li data-skill="Flutter"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/flutter.svg" alt="" aria-hidden="true">Flutter</li>
+              <li data-skill="Android"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/android.svg" alt="" aria-hidden="true">Android</li>
+              <li data-skill="iOS"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/apple.svg" alt="" aria-hidden="true">iOS</li>
+              <li data-skill="Swift"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/swift.svg" alt="" aria-hidden="true">Swift</li>
+              <li data-skill="HTML5"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/html5.svg" alt="" aria-hidden="true">HTML5</li>
+              <li data-skill="CSS3"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/css.svg" alt="" aria-hidden="true">CSS3</li>
+            </ul>
+          </article>
 
-              <article class="skills-group">
-                <h3 class="skills-group__title">Backend y servicios</h3>
-                <ul class="skills-list">
-                  <li data-skill="Node.js"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/nodedotjs.svg" alt="" aria-hidden="true">Node.js</li>
-                  <li data-skill="FastAPI"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/fastapi.svg" alt="" aria-hidden="true">FastAPI</li>
-                  <li data-skill="Spring"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/spring.svg" alt="" aria-hidden="true">Spring</li>
-                  <li data-skill="Java"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/java.svg" alt="" aria-hidden="true">Java</li>
-                  <li data-skill="Python"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/python.svg" alt="" aria-hidden="true">Python</li>
-                  <li data-skill="REST API"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/openapiinitiative.svg" alt="" aria-hidden="true">REST API</li>
-                  <li data-skill="SQL"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/sqlite.svg" alt="" aria-hidden="true">SQL</li>
-                  <li data-skill="PL/SQL"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/oracle.svg" alt="" aria-hidden="true">PL/SQL</li>
-                </ul>
-              </article>
+          <article class="skills-group">
+            <h3 class="skills-group__title">Backend y servicios</h3>
+            <ul class="skills-list">
+              <li data-skill="Node.js"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/nodedotjs.svg" alt="" aria-hidden="true">Node.js</li>
+              <li data-skill="FastAPI"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/fastapi.svg" alt="" aria-hidden="true">FastAPI</li>
+              <li data-skill="Spring"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/spring.svg" alt="" aria-hidden="true">Spring</li>
+              <li data-skill="Java"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/java.svg" alt="" aria-hidden="true">Java</li>
+              <li data-skill="Python"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/python.svg" alt="" aria-hidden="true">Python</li>
+              <li data-skill="REST API"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/openapiinitiative.svg" alt="" aria-hidden="true">REST API</li>
+              <li data-skill="SQL"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/sqlite.svg" alt="" aria-hidden="true">SQL</li>
+              <li data-skill="PL/SQL"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/oracle.svg" alt="" aria-hidden="true">PL/SQL</li>
+            </ul>
+          </article>
 
-              <article class="skills-group skills-group--wide">
-                <h3 class="skills-group__title">IA y datos</h3>
-                <ul class="skills-list">
-                  <li data-skill="Machine Learning"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/scikitlearn.svg" alt="" aria-hidden="true">Machine Learning</li>
-                  <li data-skill="Deep Learning"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/pytorch.svg" alt="" aria-hidden="true">Deep Learning</li>
-                  <li data-skill="Modelos de lenguaje (LLM)"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/ollama.svg" alt="" aria-hidden="true">LLM</li>
-                  <li data-skill="Big Data"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/apachespark.svg" alt="" aria-hidden="true">Big Data</li>
-                  <li data-skill="Visión artificial"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/opencv.svg" alt="" aria-hidden="true">Visión artificial</li>
-                </ul>
-              </article>
-            </div>
-          </section>
-
-          <section class="skills-tools" aria-labelledby="tools-title">
-            <header class="skills-section-heading">
-              <h3 id="tools-title">Herramientas</h3>
-            </header>
+          <article class="skills-group skills-group--wide">
+            <h3 class="skills-group__title">IA y datos</h3>
+            <ul class="skills-list">
+              <li data-skill="Machine Learning"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/scikitlearn.svg" alt="" aria-hidden="true">Machine Learning</li>
+              <li data-skill="Deep Learning"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/pytorch.svg" alt="" aria-hidden="true">Deep Learning</li>
+              <li data-skill="Modelos de lenguaje (LLM)"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/ollama.svg" alt="" aria-hidden="true">LLM</li>
+              <li data-skill="Big Data"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/apachespark.svg" alt="" aria-hidden="true">Big Data</li>
+              <li data-skill="Visión artificial"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/opencv.svg" alt="" aria-hidden="true">Visión artificial</li>
+            </ul>
+          </article>
+        </div>
+        <details class="profile-details skills-tools">
+          <summary>Ver todas las herramientas</summary>
+          <div class="skills-tools__content">
+            <h3>Desarrollo y despliegue</h3>
             <ul class="skills-list">
               <li data-skill="Git"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/git.svg" alt="" aria-hidden="true">Git</li>
               <li data-skill="GitHub"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/github.svg" alt="" aria-hidden="true">GitHub</li>
@@ -208,23 +186,21 @@
               <li data-skill="CI/CD (GitHub Actions)"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/githubactions.svg" alt="" aria-hidden="true">CI/CD</li>
               <li data-skill="Android Studio"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/android.svg" alt="" aria-hidden="true">Android Studio</li>
             </ul>
-
-            <div class="skills-tools__ai" role="group" aria-label="Herramientas de IA y productividad">
-              <ul class="skills-list">
-                <li data-skill="Claude"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/claude.svg" alt="" aria-hidden="true">Claude</li>
-                <li data-skill="Pi"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/pi.svg" alt="" aria-hidden="true">Pi</li>
-                <li data-skill="OpenCode"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/opencode.svg" alt="" aria-hidden="true">OpenCode</li>
-                <li data-skill="Hermes"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/hermes.png" alt="" aria-hidden="true">Hermes</li>
-                <li data-skill="Codex"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/openai.svg" alt="" aria-hidden="true">Codex</li>
-                <li data-skill="Obsidian"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/obsidian.svg" alt="" aria-hidden="true">Obsidian</li>
-              </ul>
-            </div>
-          </section>
-        </div>
+            <h3>IA y productividad</h3>
+            <ul class="skills-list">
+              <li data-skill="Claude"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/claude.svg" alt="" aria-hidden="true">Claude</li>
+              <li data-skill="Pi"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/pi.svg" alt="" aria-hidden="true">Pi</li>
+              <li data-skill="OpenCode"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/opencode.svg" alt="" aria-hidden="true">OpenCode</li>
+              <li data-skill="Hermes"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/hermes.png" alt="" aria-hidden="true">Hermes</li>
+              <li data-skill="Codex"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/openai.svg" alt="" aria-hidden="true">Codex</li>
+              <li data-skill="Obsidian"><img class="skill-icon" loading="eager" decoding="async" src="../shared/icons/obsidian.svg" alt="" aria-hidden="true">Obsidian</li>
+            </ul>
+          </div>
+        </details>
       </div>
-      <div class="scroll-indicator section-scroll-indicator" aria-hidden="true">
-        <span class="scroll-indicator__arrow"></span>
-      </div>
+      <a class="scroll-indicator section-scroll-indicator is-ready" href="#projects" aria-label="Ir a Proyectos">
+        <span class="scroll-indicator__arrow" aria-hidden="true"></span>
+      </a>
     </section>
     <!-- endregion -->
 
@@ -236,134 +212,147 @@
         </header>
         <div class="projects-carousel" role="region" aria-roledescription="carrusel" aria-label="Proyectos destacados">
           <div class="projects-track" id="projects-track" tabindex="0" aria-label="Desplaza para ver los proyectos">
-          <div class="project-slot">
-          <article class="project-preview project-preview--noduvia" aria-labelledby="noduvia-title">
-            <div class="project-preview__cover project-preview__cover--noduvia">
-              <img src="./assets/tesavion.webp" loading="eager" decoding="async" alt="Icono de Noduvia">
+            <div class="project-slot">
+              <article class="project-preview project-preview--noduvia" aria-labelledby="noduvia-title">
+                <div class="project-preview__cover project-preview__cover--noduvia">
+                  <img src="./assets/tesavion.webp" loading="eager" decoding="async" alt="Icono de Noduvia">
+                </div>
+                <div class="project-preview__content">
+                  <h3 class="project-preview__title" id="noduvia-title">Noduvia</h3>
+                  <button class="project-preview__toggle" type="button" aria-expanded="false" aria-controls="noduvia-description" aria-labelledby="noduvia-title noduvia-toggle" hidden><span id="noduvia-toggle">Ver descripción</span></button>
+                  <div class="project-preview__reveal" id="noduvia-description">
+                    <p class="project-preview__description">Aplicación de escritorio que permite trabajar sin conexión y reúne documentación, tickets y especificaciones SDD junto al código del proyecto. Incluye un mapa de código y diagramas .nxd para explorar su estructura y mantener el contexto del desarrollo en un mismo espacio.</p>
+                  </div>
+                  <a class="project-preview__link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ismamoralop%40gmail.com&amp;su=Informaci%C3%B3n+sobre+Noduvia" target="_blank" rel="noopener noreferrer"><img class="project-preview__link-icon" src="../shared/icons/gmail.svg" alt="" aria-hidden="true">Hablemos del proyecto <span aria-hidden="true">↗</span></a>
+                </div>
+              </article>
             </div>
-            <div class="project-preview__content">
-              <h3 class="project-preview__title" id="noduvia-title">Noduvia</h3>
-              <button class="project-preview__toggle" type="button" aria-expanded="false" aria-controls="noduvia-description" aria-labelledby="noduvia-title noduvia-toggle" hidden><span id="noduvia-toggle">Ver descripción</span></button>
-              <div class="project-preview__reveal" id="noduvia-description">
-                <p class="project-preview__description">Aplicación de escritorio que permite trabajar sin conexión y reúne documentación, tickets y especificaciones SDD junto al código del proyecto. Incluye un mapa de código y diagramas .nxd para explorar su estructura y mantener el contexto del desarrollo en un mismo espacio.</p>
-              </div>
-              <a class="project-preview__link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ismamoralop%40gmail.com&amp;su=Informaci%C3%B3n+sobre+Noduvia" target="_blank" rel="noopener noreferrer">Hablemos del proyecto <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          </div>
 
-          <div class="project-slot">
-          <article class="project-preview" aria-labelledby="trazuvia-title">
-            <div class="project-preview__cover project-preview__cover--trazuvia">
-              <img src="./assets/trazuvia.webp" loading="eager" decoding="async" alt="Icono de Trazuvia">
+            <div class="project-slot">
+              <article class="project-preview" aria-labelledby="trazuvia-title">
+                <div class="project-preview__cover project-preview__cover--trazuvia">
+                  <img src="./assets/trazuvia.webp" loading="eager" decoding="async" alt="Icono de Trazuvia">
+                </div>
+                <div class="project-preview__content">
+                  <h3 class="project-preview__title" id="trazuvia-title">Trazuvia</h3>
+                  <button class="project-preview__toggle" type="button" aria-expanded="false" aria-controls="trazuvia-description" aria-labelledby="trazuvia-title trazuvia-toggle" hidden><span id="trazuvia-toggle">Ver descripción</span></button>
+                  <div class="project-preview__reveal" id="trazuvia-description">
+                    <p class="project-preview__description">Editor visual para diseñar interfaces, wireframes y flujos mediante componentes, conectores, capas y grupos. Permite organizar las pantallas y sus relaciones sobre un lienzo, guardar los cambios automáticamente y exportar los diseños en HTML, SVG, PNG o JSON para compartirlos o continuar trabajando con ellos.</p>
+                  </div>
+                  <a class="project-preview__link" href="https://github.com/Isma115/Trazuvia" target="_blank" rel="noopener noreferrer"><img class="project-preview__link-icon" src="../shared/icons/github.svg" alt="" aria-hidden="true">Ver en Github <span aria-hidden="true">↗</span></a>
+                </div>
+              </article>
             </div>
-            <div class="project-preview__content">
-              <h3 class="project-preview__title" id="trazuvia-title">Trazuvia</h3>
-              <button class="project-preview__toggle" type="button" aria-expanded="false" aria-controls="trazuvia-description" aria-labelledby="trazuvia-title trazuvia-toggle" hidden><span id="trazuvia-toggle">Ver descripción</span></button>
-              <div class="project-preview__reveal" id="trazuvia-description">
-                <p class="project-preview__description">Editor visual para diseñar interfaces, wireframes y flujos mediante componentes, conectores, capas y grupos. Permite organizar las pantallas y sus relaciones sobre un lienzo, guardar los cambios automáticamente y exportar los diseños en HTML, SVG, PNG o JSON para compartirlos o continuar trabajando con ellos.</p>
-              </div>
-              <a class="project-preview__link" href="https://github.com/Isma115/Trazuvia" target="_blank" rel="noopener noreferrer">Ver en Github <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          </div>
 
-          <div class="project-slot">
-          <article class="project-preview" aria-labelledby="ada-title">
-            <div class="project-preview__cover project-preview__cover--ada">
-              <img src="./assets/ada-512.png" loading="eager" decoding="async" alt="Icono de Proyecto Ada">
+            <div class="project-slot">
+              <article class="project-preview" aria-labelledby="ada-title">
+                <div class="project-preview__cover project-preview__cover--ada">
+                  <img src="./assets/ada-512.png" loading="eager" decoding="async" alt="Icono de Proyecto Ada">
+                </div>
+                <div class="project-preview__content">
+                  <h3 class="project-preview__title" id="ada-title">Proyecto Ada</h3>
+                  <button class="project-preview__toggle" type="button" aria-expanded="false" aria-controls="ada-description" aria-labelledby="ada-title ada-toggle" hidden><span id="ada-toggle">Ver descripción</span></button>
+                  <div class="project-preview__reveal" id="ada-description">
+                    <p class="project-preview__description">Asistente personal para Windows que integra Claude Code, Codex y OpenCode para automatizar tareas, gestionar archivos e interactuar con aplicaciones mediante control visual del escritorio y herramientas MCP. Incluye chat flotante, voz y un modo Compañero que observa la pantalla y ofrece orientación. Su app Android permite enviar tareas, recibir resultados y autorizar acciones del PC, con sesiones y memoria persistentes.</p>
+                  </div>
+                  <a class="project-preview__link" href="https://www.youtube.com/watch?v=gg1yc_fRVM8" target="_blank" rel="noopener noreferrer" aria-label="Ver demo del Proyecto Ada en YouTube">Ver demo <span aria-hidden="true">↗</span></a>
+                  <a class="project-preview__link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ismamoralop%40gmail.com&amp;su=Informaci%C3%B3n+sobre+Proyecto+Ada" target="_blank" rel="noopener noreferrer"><img class="project-preview__link-icon" src="../shared/icons/gmail.svg" alt="" aria-hidden="true">Hablemos del proyecto <span aria-hidden="true">↗</span></a>
+                </div>
+              </article>
             </div>
-            <div class="project-preview__content">
-              <h3 class="project-preview__title" id="ada-title">Proyecto Ada</h3>
-              <button class="project-preview__toggle" type="button" aria-expanded="false" aria-controls="ada-description" aria-labelledby="ada-title ada-toggle" hidden><span id="ada-toggle">Ver descripción</span></button>
-              <div class="project-preview__reveal" id="ada-description">
-                <p class="project-preview__description">Asistente personal para Windows que integra Claude Code, Codex y OpenCode para automatizar tareas, gestionar archivos e interactuar con aplicaciones mediante control visual del escritorio y herramientas MCP. Incluye chat flotante, voz y un modo Compañero que observa la pantalla y ofrece orientación. Su app Android permite enviar tareas, recibir resultados y autorizar acciones del PC, con sesiones y memoria persistentes.</p>
-              </div>
-              <a class="project-preview__link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ismamoralop%40gmail.com&amp;su=Informaci%C3%B3n+sobre+Proyecto+Ada" target="_blank" rel="noopener noreferrer">Hablemos del proyecto <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          </div>
 
           </div>
         </div>
       </div>
-      <div class="scroll-indicator section-scroll-indicator" aria-hidden="true">
-        <span class="scroll-indicator__arrow"></span>
-      </div>
+      <a class="scroll-indicator section-scroll-indicator is-ready" href="#experience" aria-label="Ir a Experiencia">
+        <span class="scroll-indicator__arrow" aria-hidden="true"></span>
+      </a>
     </section>
     <!-- endregion -->
 
-    <!-- region Componente Home | Seccion | Experiencia -->
-    <section id="experience" class="section-experience" aria-labelledby="experience-title">
+    <!-- region Componente Home | Seccion | Experiencia resumida -->
+    <section id="experience" class="section-experience section-profile" aria-labelledby="experience-title">
       <div class="section-content">
         <h2 id="experience-title">Experiencia</h2>
-
         <div class="experience-template" aria-label="Experiencia profesional">
           <article class="experience-card experience-card--hidralab">
             <header class="experience-card__header">
               <img class="experience-card__logo experience-card__logo--hidralab" loading="eager" decoding="async" src="./assets/hidralab-logo.svg" alt="HIDRALAB" width="193" height="44">
+              <h3 class="experience-card__company">HIDRALAB</h3>
               <p class="experience-card__meta">
                 Programador Full Stack<br>
                 Ene 2025 – Oct 2026
               </p>
             </header>
-            <ul class="experience-card__description experience-card__list">
-              <li>Desarrollo <strong>Full Stack</strong> de aplicaciones para proyectos de <strong>ingeniería hidráulica</strong>, centrados en redes de abastecimiento y gestión de infraestructuras de riego, dentro de soluciones para la distribución y el control del agua.</li>
-              <li>Implementación de <strong>interfaces web</strong> para consultar y gestionar la información de las infraestructuras, conectadas con los servicios del servidor y con las bases de datos, y coordinación de las distintas capas para que funcionen como una única solución.</li>
-              <li>Participación en <strong>todo el ciclo de desarrollo</strong>: análisis de necesidades, implementación, pruebas, corrección de errores, despliegue y puesta en funcionamiento de las soluciones web y de servidor, con mejoras y mantenimiento posteriores.</li>
-              <li>Ampliación de las <strong>aplicaciones móviles</strong> existentes con nuevas funcionalidades, complementando las soluciones web de gestión de infraestructuras hidráulicas para ofrecer acceso desde distintos dispositivos.</li>
-            </ul>
+            <div class="experience-card__body">
+              <ul class="experience-summary">
+                <li>Aplicaciones web Full Stack para la gestión de redes de abastecimiento e infraestructuras de riego.</li>
+                <li>Integración de interfaces, servicios y bases de datos; desarrollo móvil y despliegue de soluciones.</li>
+              </ul>
+              <details class="profile-details">
+                <summary>Ver detalles<span class="visually-hidden"> de mi experiencia en HIDRALAB</span></summary>
+                <ul class="experience-card__description experience-card__list">
+                  <li>Desarrollo <strong>Full Stack</strong> de aplicaciones para proyectos de <strong>ingeniería hidráulica</strong>, centrados en redes de abastecimiento y gestión de infraestructuras de riego, dentro de soluciones para la distribución y el control del agua.</li>
+                  <li>Implementación de <strong>interfaces web</strong> para consultar y gestionar la información de las infraestructuras, conectadas con los servicios del servidor y con las bases de datos, y coordinación de las distintas capas para que funcionen como una única solución.</li>
+                  <li>Participación en <strong>todo el ciclo de desarrollo</strong>: análisis de necesidades, implementación, pruebas, corrección de errores, despliegue y puesta en funcionamiento de las soluciones web y de servidor, con mejoras y mantenimiento posteriores.</li>
+                  <li>Ampliación de las <strong>aplicaciones móviles</strong> existentes con nuevas funcionalidades, complementando las soluciones web de gestión de infraestructuras hidráulicas para ofrecer acceso desde distintos dispositivos.</li>
+                </ul>
+              </details>
+            </div>
           </article>
 
           <article class="experience-card experience-card--myeg">
             <header class="experience-card__header">
               <img class="experience-card__logo experience-card__logo--myeg" loading="eager" decoding="async" src="./assets/myeg-logo.png" alt="MYEG Soluciones Informáticas" width="125" height="48">
+              <h3 class="experience-card__company">MYEG</h3>
               <p class="experience-card__meta">
                 Desarrollador de Aplicaciones<br>
                 Mar – Jul 2023
               </p>
             </header>
-            <ul class="experience-card__description experience-card__list">
-              <li>Desarrollo y despliegue de <strong>aplicaciones web</strong> para soluciones de gestión y software empresarial, desde la implementación de la lógica de negocio hasta su puesta en producción.</li>
-              <li>Participación en la implementación y el mantenimiento de aplicaciones en una empresa de digitalización de negocios, programas de gestión y <strong>ERP</strong>, colaborando con el equipo en la incorporación de mejoras y la resolución de incidencias.</li>
-            </ul>
+            <div class="experience-card__body">
+              <ul class="experience-summary">
+                <li>Desarrollo y despliegue de aplicaciones web de gestión empresarial.</li>
+                <li>Mejoras y mantenimiento de software y ERP en colaboración con el equipo.</li>
+              </ul>
+              <details class="profile-details">
+                <summary>Ver detalles<span class="visually-hidden"> de mi experiencia en MYEG</span></summary>
+                <ul class="experience-card__description experience-card__list">
+                  <li>Desarrollo y despliegue de <strong>aplicaciones web</strong> para soluciones de gestión y software empresarial, desde la implementación de la lógica de negocio hasta su puesta en producción.</li>
+                  <li>Participación en la implementación y el mantenimiento de aplicaciones en una empresa de digitalización de negocios, programas de gestión y <strong>ERP</strong>, colaborando con el equipo en la incorporación de mejoras y la resolución de incidencias.</li>
+                </ul>
+              </details>
+            </div>
           </article>
         </div>
       </div>
-      <div class="scroll-indicator section-scroll-indicator" aria-hidden="true">
-        <span class="scroll-indicator__arrow"></span>
-      </div>
+      <a class="scroll-indicator section-scroll-indicator is-ready" href="#contact" aria-label="Ir a Contacto">
+        <span class="scroll-indicator__arrow" aria-hidden="true"></span>
+      </a>
     </section>
     <!-- endregion -->
 
-    <!-- region Componente Home | Seccion | Contacto -->
+    <!-- region Componente Home | Seccion | Contacto compacto -->
     <section id="contact" class="section-contact" aria-labelledby="contact-title">
       <div class="section-content">
         <h2 id="contact-title">Contacto</h2>
-
-        <div class="contact-template" aria-label="Canales de contacto">
-          <a class="contact-card contact-card--gmail" href="mailto:ismamoralop@gmail.com" aria-label="Enviar correo a Ismael Moraleda López">
-            <span class="contact-card__lights" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-            <img class="contact-card__icon" loading="eager" decoding="async" src="../shared/icons/gmail.svg" alt="" aria-hidden="true">
-            <span class="contact-card__label">Gmail</span>
-            <span class="contact-card__value">ismamoralop@gmail.com</span>
+        <nav class="footer-contact" aria-label="Canales de contacto">
+          <a class="footer-contact__link" href="mailto:ismamoralop@gmail.com" aria-label="Enviar correo a Ismael Moraleda López">
+            <img class="footer-contact__icon" loading="eager" decoding="async" src="../shared/icons/gmail.svg" alt="" aria-hidden="true">
+            <span class="footer-contact__label">Gmail</span>
+            <span class="footer-contact__value">ismamoralop@gmail.com</span>
           </a>
-
-          <a class="contact-card contact-card--linkedin" href="https://www.linkedin.com/in/ismamoralop" target="_blank" rel="noopener noreferrer" aria-label="Abrir perfil de LinkedIn">
-            <span class="contact-card__lights" aria-hidden="true"><span></span><span></span></span>
-            <img class="contact-card__icon" loading="eager" decoding="async" src="../shared/icons/linkedin.svg" alt="" aria-hidden="true">
-            <span class="contact-card__label">LinkedIn</span>
-            <span class="contact-card__value">linkedin.com/in/ismamoralop</span>
+          <a class="footer-contact__link" href="https://www.linkedin.com/in/ismamoralop" target="_blank" rel="noopener noreferrer" aria-label="Abrir perfil de LinkedIn">
+            <img class="footer-contact__icon" loading="eager" decoding="async" src="../shared/icons/linkedin.svg" alt="" aria-hidden="true">
+            <span class="footer-contact__label">LinkedIn</span>
+            <span class="footer-contact__value">linkedin.com/in/ismamoralop</span>
           </a>
-
-          <a class="contact-card contact-card--github" href="https://github.com/Isma115" target="_blank" rel="noopener noreferrer" aria-label="Abrir perfil de GitHub">
-            <span class="contact-card__lights" aria-hidden="true"><span></span><span></span></span>
-            <img class="contact-card__icon" loading="eager" decoding="async" src="../shared/icons/github.svg" alt="" aria-hidden="true">
-            <span class="contact-card__label">GitHub</span>
-            <span class="contact-card__value">github.com/Isma115</span>
+          <a class="footer-contact__link" href="https://github.com/Isma115" target="_blank" rel="noopener noreferrer" aria-label="Abrir perfil de GitHub">
+            <img class="footer-contact__icon" loading="eager" decoding="async" src="../shared/icons/github.svg" alt="" aria-hidden="true">
+            <span class="footer-contact__label">GitHub</span>
+            <span class="footer-contact__value">github.com/Isma115</span>
           </a>
-
-        </div>
+        </nav>
       </div>
     </section>
     <!-- endregion -->
@@ -371,11 +360,10 @@
   <!-- endregion -->
 
   <script src="./scripts/inicio.js?v=4"></script>
-  <script src="./home.js?v=10"></script>
+  <script src="./home.js?v=12"></script>
   <script src="./scripts/fondo.js?v=12"></script>
-  <script src="./scripts/secciones.js?v=15"></script>
-  <script src="./scripts/sobre-mi.js?v=3"></script>
-  <script src="./scripts/proyectos.js?v=8"></script>
+  <script src="./scripts/secciones.js?v=19"></script>
+  <script src="./scripts/proyectos.js?v=9"></script>
   <script src="./scripts/iconos-color.js?v=3"></script>
   <script src="./scripts/codigo-fondo.js?v=5"></script>
   <script src="../shared/hologram.js?v=3"></script>

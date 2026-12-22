@@ -1,0 +1,138 @@
+/* region Componente Home | Estilos | Secciones con altura ajustada */
+.portfolio-container > section {
+  padding: clamp(80px, 7vw, 100px) clamp(20px, 6vw, 78px) clamp(36px, 5vw, 64px);
+  scroll-margin-top: 0;
+}
+.portfolio-container > section > .section-content {
+  width: min(1440px, 100%);
+  max-width: none;
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+}
+/* endregion */
+
+/* region Componente Home | Estilos | Inicio y Sobre mi compactos */
+.portfolio-container > .section-home {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: clamp(100px, 10vw, 144px);
+  padding-bottom: clamp(36px, 5vw, 64px);
+}
+
+.presentation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 290px);
+  align-items: center;
+  gap: clamp(36px, 5vw, 80px);
+  width: min(1440px, 100%);
+  scroll-margin-top: 100px;
+}
+
+.section-home .hero-center {
+  align-items: flex-start;
+  gap: 24px;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.section-home .hero-center__name {
+  justify-content: flex-start;
+  font-size: clamp(2.8rem, 5.4vw, 5rem);
+  line-height: 1.02;
+}
+
+.section-home .hero-center__subtitle {
+  justify-content: flex-start;
+  margin-top: 6px;
+  font-size: clamp(0.95rem, 1.45vw, 1.18rem);
+  letter-spacing: 0.1em;
+}
+
+.presentation-description {
+  max-width: 55ch;
+  color: #d3dee8;
+  font-size: clamp(1.08rem, 1.55vw, 1.32rem);
+  line-height: 1.7;
+}
+
+.presentation-description p { margin: 0; }
+.presentation-description .presentation-education {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.presentation-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid rgba(101, 229, 237, 0.24);
+  background: radial-gradient(ellipse at 50% 80%, rgba(35, 122, 160, 0.2), transparent 70%);
+}
+
+.presentation-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.presentation-actions { display: flex; flex-wrap: wrap; gap: 16px; }
+.presentation-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 52px;
+  padding: 14px 22px;
+  border: 1px solid rgba(101, 229, 237, 0.25);
+  background: rgba(23, 48, 71, 0.3);
+  color: #e5edf5;
+  font: 600 0.92rem/1.2 var(--cyber-mono);
+  text-decoration: none;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+.presentation-actions a:first-child { background: rgba(43, 116, 190, 0.3); }
+.presentation-actions a:hover { background: rgba(43, 116, 190, 0.5); border-color: var(--cyber-cyan); }
+.presentation-actions a:focus-visible { outline: 2px solid var(--cyber-cyan); outline-offset: 4px; }
+.section-home .hero-contact { justify-content: flex-start; gap: 26px; margin: 0; }
+.section-home .hero-contact__link img { width: 30px; height: 30px; }
+
+@media (max-width: 700px) {
+  .portfolio-container > section { padding: 76px 20px 32px; scroll-margin-top: 0; }
+  .portfolio-container > .section-home { padding-top: 76px; }
+  .presentation-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .presentation-photo { grid-row: 1; width: 168px; }
+  .section-home .hero-center { gap: 22px; }
+  .section-home .hero-center__name { font-size: clamp(2.2rem, 9vw, 3.4rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presentation-actions a { transition: none; }
+}
+/* endregion */
+
+/* region Componente Home | Estilos | Flechas entre secciones */
+.portfolio-container > section > .scroll-indicator {
+  /* Sticky: la flecha queda siempre visible junto al borde inferior mientras su sección está en pantalla. */
+  position: sticky;
+  bottom: clamp(12px, 2vh, 24px);
+  z-index: 3;
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: clamp(16px, 3vh, 32px) auto 0;
+  opacity: 1;
+  transform: none;
+}
+.portfolio-container .scroll-indicator:focus-visible {
+  outline: 2px solid var(--section-accent-start);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-container .scroll-indicator__arrow { animation: none; opacity: 1; }
+}
+/* endregion */

@@ -18,14 +18,14 @@ class Observer {
 }
 vm.runInNewContext(source, { document: { querySelectorAll: () => [element] }, IntersectionObserver: Observer });
 assert.ok(observer.observed.has(element));
-observer.callback([{ target: element, intersectionRatio: 0.1 }]);
+observer.callback([{ target: element, isIntersecting: false, intersectionRatio: 0 }]);
 assert.ok(!classes.has('is-visible'));
-observer.callback([{ target: element, intersectionRatio: 0.3 }]);
+observer.callback([{ target: element, isIntersecting: true, intersectionRatio: 0.01 }]);
 assert.ok(classes.has('is-visible'));
 assert.ok(!observer.observed.has(element));
-observer.callback([{ target: element, intersectionRatio: 0 }]);
+observer.callback([{ target: element, isIntersecting: false, intersectionRatio: 0 }]);
 assert.ok(classes.has('is-visible'));
 assert.ok(!classes.has('is-exiting'));
-observer.callback([{ target: element, intersectionRatio: 0.3 }]);
+observer.callback([{ target: element, isIntersecting: true, intersectionRatio: 0.01 }]);
 assert.equal(glitchCount, 1, 'Returning must not replay the title animation');
-console.log('Sections: first reveal, persistent visibility and no replay passed.');
+console.log('Sections: tall content reveal, persistent visibility and no replay passed.');

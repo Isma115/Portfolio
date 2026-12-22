@@ -6,70 +6,62 @@
 
 - region Componente Home | Seccion | Proyectos
 - region Componente Home | Estilos | Carrusel de proyectos
+- region Estilos compartidos: identidad cyberpunk
+- Ancho máximo de 1200 px compartido con las demás secciones, con portadas, iconos y títulos compactos en las tarjetas de proyectos.
 - region Componente Home | Funcionalidad | Carrusel de proyectos
 - region Componente Home | Estilos | Seleccion de proyectos
 - region Componente Home | Funcionalidad | Seleccion de proyectos
-- region Componente Home | Funcionalidad | Expansion independiente de proyectos
+- Las tarjetas crecen con su descripción al seleccionarlas, sin reservar espacio vacío mientras están cerradas.
 - Selección exclusiva por clic o teclado: muestra la descripción y la luz del proyecto elegido, y atenúa los otros dos al 50 %. Un segundo clic cierra la selección. Funciona también en móvil y conserva la acción de los enlaces externos.
 - Carrusel desplazable para Noduvia, Trazuvia y Ada, con descripciones y enlaces existentes. Sin JavaScript se muestran todas las tarjetas. Fondos SVG estáticos propios: agentes y fábrica de software, interfaces y diagramas de flujo, y circuitos con voz, respectivamente.
 
-## Vista Home: presentacion principal
+## Vista Home: Inicio y Sobre mí
 
-- Precarga de fuentes WOFF2 y revelado del subtítulo con recorte, sin medición de ancho ni cambios de layout por cada letra.
+Nombre, especialidad, descripción, formación, acciones, enlaces sociales y fotografía en una única presentación compacta. Se mantiene el ancla interna `#about`, la entrada original del nombre y una sola flecha hacia Tecnologías y herramientas.
 
-- Entrada original del nombre con desplazamiento, desenfoque y sombras, iniciada después de la introducción.
+- region Componente Home | Seccion | Presentacion unificada
+- region Componente Home | Estilos | Inicio y Sobre mi compactos
+- region Componente Home | Estilos | Hero central con nombre y subtitulo
 
-- region Vista Pagina Home: documento principal
-- region Vista Pagina Home: malla gravitatoria de fondo
-- region Vista Pagina Home: particulas de fondo
-- region Vista Pagina Home: estelas de color de fondo
-- region Vista Pagina Home: hero central con nombre y subtitulo
-- region Componente Home | Seccion | Stack y herramientas
-- region Vista Pagina Home: indicador de scroll
-- region Estilos Pagina Home: base visual y layout
-- region Estilos Pagina Home: malla gravitatoria de fondo
-- region Estilos Pagina Home: particulas de fondo
-- region Estilos Pagina Home: estelas de color de fondo
-- region Estilos Pagina Home: hero central con nombre y subtitulo
-- region Componente Home | Estilos | Stack y herramientas
-- region Estilos Pagina Home: indicador de scroll
-- region Estilos Pagina Home: adaptacion responsive
-- region Logica Pagina Home: estado inicial de navegacion
-- region Logica Pagina Home: malla gravitatoria reactiva
-- region Logica Pagina Home: particulas de fondo aleatorias
-- region Logica Pagina Home: scroll y transicion a pagina Sobre Mi
+## Vista Home: Tecnologías y herramientas
 
-## Vista Sobre Mi: pagina personal independiente
+Sección `#skills` con nombres e iconos. Herramientas en «Ver todas las herramientas», accesible con teclado y sin JavaScript.
 
-- region Vista Pagina Sobre Mi: malla de fondo
-- region Vista Pagina Sobre Mi: particulas de fondo
-- region Vista Pagina Sobre Mi: contenido principal
-- region Estilos Pagina Sobre Mi: base visual y layout
-- region Estilos Pagina Sobre Mi: malla de fondo
-- region Estilos Pagina Sobre Mi: particulas de fondo
-- region Estilos Pagina Sobre Mi: contenido principal
-- region Estilos Pagina Sobre Mi: adaptacion responsive
-- region Logica Pagina Sobre Mi: entrada de pagina
-- region Logica Pagina Sobre Mi: malla reactiva de fondo
-- region Logica Pagina Sobre Mi: navegacion hacia Home por scroll
+- region Componente Home | Seccion | Tecnologias y herramientas compactas
+- region Componente Home | Estilos | Experiencia y tecnologias compactas
+- region Componente Home | Funcionalidad | Entrada escalonada de componentes
+
+## Vista Home: Experiencia
+
+Sección `#experience` con dos aportaciones visibles por empleo y descripciones completas en «Ver detalles».
+
+- region Componente Home | Seccion | Experiencia resumida
+- region Componente Home | Estilos | Experiencia y tecnologias compactas
+- region Componente Home | Funcionalidad | Entrada escalonada de componentes
+
+## Vista Home: Contacto
+
+Última sección independiente, `#contact`, con correo, LinkedIn y GitHub bajo su propio título.
+
+- region Componente Home | Seccion | Contacto compacto
+- region Componente Home | Estilos | Contacto compacto
+
+## Vista Home: navegación y flechas
+
+Cinco apartados: Inicio y Sobre mí juntos, Tecnologías, Proyectos, Experiencia y Contacto. Todos tienen un ancho máximo de 1200 px. Solo Inicio mantiene una altura mínima igual a la pantalla visible; los demás apartados se ajustan al contenido para evitar espacios vacíos. Las primeras cuatro secciones tienen flechas nativas accesibles para avanzar, visibles también en móvil y funcionales sin JavaScript. El menú y las flechas llevan al inicio de cada apartado. El desplazamiento manual es libre. El menú marca el destino elegido y vuelve a seguir el desplazamiento al interactuar manualmente.
+
+- region Componente Home | Estilos | Secciones con altura ajustada
+- region Componente Home | Estilos | Flechas entre secciones compactas
+- region Componente Home | Funcionalidad | Estado inicial de navegacion
+- region Componente Home | Funcionalidad | Menu hamburguesa y navegacion
+- region Componente Home | Funcionalidad | Ocultar menu superpuesto al contenido
+- region Componente Home | Funcionalidad | Animacion de secciones al hacer scroll
+- region Componente Home | Funcionalidad | Pausa de secciones fuera de pantalla
+- region Tests Home | Navegacion | Secciones independientes compactas
 
 ## Inicio de la web en Windows
 
 - region Inicio web: abrir la pagina principal (`abrir-web.bat`)
-
-## Vista Home: Sobre mí
-
-- Retrato ligeramente vertical con doble borde e icono decorativo de imagen. La tira redundante de lenguajes se elimina de esta sección.
-
-- Texto dentro de una ventana de interfaz con barra superior y trazos verde agua; retrato en un recuadro dentro del contenido, arriba a la izquierda (un cuarto del ancho), con texto a su derecha y debajo, y adaptación a móvil en `frontend/home/styles/sobre-mi.css`.
-
-- region Componente Home | Seccion | Sobre mi
-- region Componente Home | Estilos | Seccion Sobre mi
-- region Componente Home | Estilos | Entrada independiente Sobre mi
-- region Componente Home | Funcionalidad | Entrada independiente Sobre mi
-- region Componente Home | Estilos | Estela de botones Sobre mi
-- region Componente Home | Estilos | Movimiento reducido en Sobre mi
-- region Componente Home | Funcionalidad | Animacion de secciones al hacer scroll
 
 ## Vista Home: fragmentos de código de fondo
 

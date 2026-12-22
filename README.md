@@ -1,6 +1,6 @@
 # Portfolio Home
 
-Pagina web estatica para la pestaña Home de un portfolio. La Home funciona como menu principal visual para acceder a futuras secciones: perfil, proyectos, habilidades, experiencia y contacto.
+Portfolio estático con cinco secciones: Inicio (nombre y Sobre mí juntos), Tecnologías y herramientas, Proyectos, Experiencia y Contacto. La portada ocupa al menos toda la altura visible; los demás apartados ajustan su altura al contenido para evitar espacios vacíos. Las flechas y el menú llevan a cada sección. La experiencia y las herramientas se pueden desplegar sin JavaScript.
 
 ## Estructura
 

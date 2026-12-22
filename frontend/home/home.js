@@ -8,8 +8,9 @@ if ("scrollRestoration" in window.history) {
 // region Componente Home | Funcionalidad | Menu hamburguesa y navegacion
 const menuToggle = document.querySelector(".menu-toggle");
 const menuButtons = Array.from(document.querySelectorAll(".top-menu__item"));
-const sections = Array.from(document.querySelectorAll("section[id]"));
+const sections = Array.from(document.querySelectorAll(".portfolio-container > section"));
 let activeMenuSection = null;
+let requestedMenuSection = null;
 const menuCloseLayoutLockMs = 320;
 let homeLayoutLockUntil = 0;
 
@@ -30,6 +31,7 @@ menuToggle.addEventListener("click", () => {
 menuButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const sectionId = button.dataset.section;
+    requestedMenuSection = sectionId;
     const targetSection = document.getElementById(sectionId);
     const isLeavingHomeLayout = document.body.classList.contains("is-home-active") && sectionId !== "home";
 
@@ -39,7 +41,11 @@ menuButtons.forEach((button) => {
     }
     
     if (targetSection) {
-      targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      targetSection.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start"
+      });
+      updateActiveMenu();
     }
 
     if (window.matchMedia("(max-width: 900px)").matches) {
@@ -52,6 +58,20 @@ menuButtons.forEach((button) => {
       }, menuCloseLayoutLockMs + 20);
     }
   });
+});
+
+// Los últimos apartados pueden caber juntos: conserva el destino elegido hasta otra interacción.
+document.addEventListener("click", (event) => {
+  const anchor = event.target.closest('a[href^="#"]');
+  if (!anchor) return;
+  const sectionId = anchor.hash.slice(1);
+  if (sections.some((section) => section.id === sectionId)) {
+    requestedMenuSection = sectionId;
+    updateActiveMenu();
+  }
+});
+["wheel", "touchstart", "pointerdown", "keydown"].forEach((event) => {
+  window.addEventListener(event, () => { requestedMenuSection = null; }, { passive: true });
 });
 
 document.addEventListener("click", (event) => {
@@ -73,26 +93,34 @@ window.addEventListener("resize", () => {
   if (window.matchMedia("(max-width: 900px)").matches) {
     closeMenu();
   }
+  updateActiveMenu();
 });
 
 function updateActiveMenu() {
   const shouldKeepHomeLayout = window.performance.now() < homeLayoutLockUntil;
   const currentScrollY = window.scrollY;
-  const scrollPosition = currentScrollY + window.innerHeight / 3;
+  const scrollPosition = currentScrollY + Math.min(96, window.innerHeight / 3);
   
   let currentSection = "home";
   
   sections.forEach((section) => {
     const sectionTop = section.offsetTop;
-    const sectionHeight = section.offsetHeight;
-    
-    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+    if (scrollPosition >= sectionTop) {
       currentSection = section.id;
     }
   });
+
+  // Contacto es compacto y puede no alcanzar la franja superior de la ventana.
+  if (currentScrollY > 0 && currentScrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+    currentSection = sections.at(-1).id;
+  }
+  if (requestedMenuSection) currentSection = requestedMenuSection;
   
   menuButtons.forEach((button) => {
-    button.classList.toggle("is-active", button.dataset.section === currentSection);
+    const active = button.dataset.section === currentSection;
+    button.classList.toggle("is-active", active);
+    if (active) button.setAttribute("aria-current", "location");
+    else button.removeAttribute("aria-current");
   });
 
   document.body.classList.toggle("is-home-active", currentSection === "home" || shouldKeepHomeLayout);

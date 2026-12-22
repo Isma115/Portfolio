@@ -1,10 +1,9 @@
 // region Componente Home | Funcionalidad | Animacion de secciones al hacer scroll
 const sectionContents = Array.from(document.querySelectorAll(".section-content"));
-const entryVisibilityRatio = 0.22;
 // Temporal: revelar una sola vez y mantener visible al salir de pantalla.
 const observerOptions = {
-  threshold: [0, entryVisibilityRatio],
-  rootMargin: "-50px 0px -50px 0px"
+  threshold: 0,
+  rootMargin: "0px 0px -32px 0px"
 };
 
 function clearTitleGlitchState(element) {
@@ -29,7 +28,8 @@ function handleGlitchAnimationEvent(event) {
 
 const sectionObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
-    if (entry.intersectionRatio < entryVisibilityRatio) return;
+    // Los desplegables pueden hacer el perfil mucho más alto que la ventana.
+    if (!entry.isIntersecting) return;
     if (!entry.target.classList.contains("is-visible")) {
       entry.target.classList.add("is-visible");
       triggerTitleGlitch(entry.target);
@@ -46,62 +46,9 @@ sectionContents.forEach((content) => {
 // endregion
 
 
-// region Componente Home | Funcionalidad | Indicador de scroll
-// Ajusta suavemente solo cuando el desplazamiento termina cerca de una sección.
-(() => {
-  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const sections = Array.from(document.querySelectorAll(".portfolio-container > section"));
-  let timer;
-  let frame;
-  let snapping = false;
-  let lastScrollY = window.scrollY;
-
-  function cancelSnap() {
-    window.clearTimeout(timer);
-    window.cancelAnimationFrame(frame);
-    snapping = false;
-  }
-
-  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((event) => {
-    window.addEventListener(event, cancelSnap, { passive: true });
-  });
-
-  window.addEventListener("scroll", () => {
-    const currentScrollY = window.scrollY;
-    const scrollDirection = currentScrollY >= lastScrollY ? 1 : -1;
-    lastScrollY = currentScrollY;
-
-    if (snapping || motion.matches) return;
-    window.clearTimeout(timer);
-    timer = window.setTimeout(() => {
-      const start = window.scrollY;
-      const nearest = sections.reduce((best, section) => {
-        const top = section.getBoundingClientRect().top + window.scrollY;
-        return best === null || Math.abs(top - start) < Math.abs(best - start) ? top : best;
-      }, null);
-      if (nearest === null) return;
-
-      const distance = nearest - start;
-      if (Math.abs(distance) < 2 || Math.abs(distance) > window.innerHeight * 0.4) return;
-      if (distance * scrollDirection <= 0) return;
-
-      snapping = true;
-      let started;
-      function animate(time) {
-        if (started === undefined) started = time;
-        const progress = Math.min((time - started) / 650, 1);
-        const ease = 1 - Math.pow(1 - progress, 3);
-        window.scrollTo({ top: start + (nearest - start) * ease, behavior: "instant" });
-        if (progress < 1) frame = window.requestAnimationFrame(animate);
-        else snapping = false;
-      }
-      frame = window.requestAnimationFrame(animate);
-    }, 180);
-  }, { passive: true });
-})();
-
-const scrollIndicators = Array.from(document.querySelectorAll(".scroll-indicator"));
+// region Componente Home | Funcionalidad | Pausa de secciones fuera de pantalla
 const navigationSections = Array.from(document.querySelectorAll(".portfolio-container > section"));
+// Botón para volver a la sección anterior (en todas menos en la portada)
 navigationSections.slice(1).forEach((section, index) => {
   const zone = document.createElement("div");
   zone.className = "section-up-zone";
@@ -123,51 +70,6 @@ if ("IntersectionObserver" in window) {
     entries.forEach((entry) => entry.target.classList.toggle("is-offscreen", !entry.isIntersecting));
   });
   navigationSections.forEach((section) => offscreenObserver.observe(section));
-}
-let scrollHideTimer = null;
-
-window.addEventListener("scroll", () => {
-  // classList.add reescribe el atributo aunque la clase ya exista, disparando observadores
-  // y recalculo de estilos en cada evento de scroll: solo se añade si falta
-  if (!document.body.classList.contains("is-user-scrolling")) {
-    document.body.classList.add("is-user-scrolling");
-  }
-  window.clearTimeout(scrollHideTimer);
-  scrollHideTimer = window.setTimeout(() => {
-    document.body.classList.remove("is-user-scrolling");
-  }, 200);
-}, { passive: true });
-
-if (scrollIndicators.length) {
-  const scrollIndicatorObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) {
-        return;
-      }
-
-      window.setTimeout(() => {
-        entry.target.classList.add("is-ready");
-      }, 100);
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.3 });
-
-  scrollIndicators.forEach((indicator) => {
-    scrollIndicatorObserver.observe(indicator);
-  });
-
-  scrollIndicators.forEach((indicator) => {
-    indicator.addEventListener("click", () => {
-      const currentSection = indicator.closest("section");
-      const sections = Array.from(document.querySelectorAll("section[id]"));
-      const currentSectionIndex = sections.indexOf(currentSection);
-      const nextSection = sections[currentSectionIndex + 1];
-
-      if (nextSection) {
-        nextSection.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    });
-  });
 }
 // endregion
 
@@ -253,9 +155,8 @@ window.scrambleText = (() => {
 // Marca los componentes de cada seccion para que aparezcan uno tras otro con su propio estilo.
 (() => {
   const revealGroups = {
-    skills: ".skills-section-heading__eyebrow, .skills-section-heading h3, .skills-group__title, .skills-list li",
-    experience: ".experience-card, .experience-card__logo, .experience-card__meta, .experience-card__description",
-    contact: ".contact-card",
+    skills: ".skills-group",
+    experience: ".experience-card",
   };
   const maxStagger = 14;
   const scrambleSelector = ".skills-section-heading__eyebrow, .skills-section-heading h3, .skills-group__title, .experience-card__meta";
