@@ -217,7 +217,6 @@ body[data-section="contact"] {
 }
 .section-home .hero-center__name::after { display: none; }
 .section-home .hero-center__subtitle {
-  order: -1;
   align-items: center;
   margin: 0;
   gap: 14px;
@@ -231,12 +230,6 @@ body[data-section="contact"] {
   height: 12px;
   transform: skewX(-28deg);
   background: repeating-linear-gradient(90deg,#ff006e 0 8px,transparent 8px 14px);
-}
-.presentation-description {
-  margin: 0;
-  font-size: clamp(.95rem, 1.23vw, 1.25rem);
-  line-height: 1.6;
-  color: #f3edff;
 }
 .presentation-actions { display: flex; gap: 18px; flex-wrap: wrap; }
 .presentation-actions a {
@@ -273,7 +266,6 @@ body[data-section="contact"] {
   .section-home .hero-center { gap: 16px; }
   .section-home .hero-center__name { font-size: 4.8vw; }
   .section-home .hero-center__subtitle { font-size: .78rem; letter-spacing: .08em; }
-  .presentation-description { font-size: .9rem; }
 }
 
 .portfolio-container > section[hidden] { display: none; }
