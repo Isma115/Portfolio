@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 960" preserveAspectRatio="none" fill="none">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #peak { animation: peak-morph 30s ease-in-out infinite alternate; }
+      #steps { animation: steps-morph 38s ease-in-out -6s infinite alternate-reverse; }
+      .current { animation: drift 36s ease-in-out infinite alternate; }
+      .counter { animation: drift 26s ease-in-out -5s infinite alternate-reverse; }
+      .deep { animation: drift 44s ease-in-out -8s infinite alternate; }
+      .spin { animation: spin 70s linear infinite; transform-box: fill-box; transform-origin: center; }
+      .spin-rev { animation: spin-rev 95s linear infinite; transform-box: fill-box; transform-origin: center; }
+      .twinkle { animation: twinkle 5s ease-in-out infinite alternate; }
+    }
+    @keyframes peak-morph {
+      to { d: path("M-200 360L150 260L320 160L520 340L700 220L900 400L1100 260L1300 440L1500 300L1820 380"); }
+    }
+    @keyframes steps-morph {
+      to { d: path("M-200 680H180V720H480V630H800V710H1110V640H1410V720H1820"); }
+    }
+    @keyframes drift {
+      from { transform: translate(-36px, -46px); }
+      to { transform: translate(42px, 52px); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spin-rev { to { transform: rotate(-360deg); } }
+    @keyframes twinkle {
+      from { opacity: .3; }
+      to { opacity: .9; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="light" x2="1" y2="0">
+      <stop stop-color="#00ffff"/>
+      <stop offset=".34" stop-color="#428eff"/>
+      <stop offset=".65" stop-color="#9956fc"/>
+      <stop offset="1" stop-color="#ff006e"/>
+    </linearGradient>
+    <linearGradient id="light-b" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#ff006e"/>
+      <stop offset=".45" stop-color="#9956fc"/>
+      <stop offset="1" stop-color="#00ffff"/>
+    </linearGradient>
+    <linearGradient id="hatch-fade" x2="0" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <mask id="hatch-mask">
+      <rect width="1600" height="960" fill="url(#hatch-fade)"/>
+    </mask>
+    <pattern id="hatch" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0V13" stroke="#ff006e" stroke-width="1"/>
+    </pattern>
+    <path id="peak" d="M-200 300L150 180L320 380L520 220L700 420L900 260L1100 460L1300 300L1500 420L1820 280"/>
+    <path id="steps" d="M-200 720H180V640H480V720H800V620H1110V720H1410V650H1820"/>
+    <g id="strand">
+      <use xlink:href="#peak"/>
+      <use xlink:href="#peak" transform="translate(5 8)"/>
+      <use xlink:href="#peak" transform="translate(10 16)"/>
+      <use xlink:href="#peak" transform="translate(15 24)"/>
+      <use xlink:href="#peak" transform="translate(20 32)"/>
+    </g>
+    <g id="wave" stroke="url(#light)" stroke-width="1.4" stroke-linejoin="round">
+      <use xlink:href="#strand"/>
+      <use xlink:href="#strand" transform="translate(26 48)"/>
+      <use xlink:href="#strand" transform="translate(56 96)"/>
+      <use xlink:href="#strand" transform="translate(86 144)"/>
+      <use xlink:href="#strand" transform="translate(116 192)"/>
+    </g>
+    <g id="strand-b">
+      <use xlink:href="#steps"/>
+      <use xlink:href="#steps" transform="translate(4 6)"/>
+      <use xlink:href="#steps" transform="translate(8 12)"/>
+      <use xlink:href="#steps" transform="translate(12 18)"/>
+    </g>
+    <g id="wave-b" stroke="url(#light-b)" stroke-width="1.1" stroke-linejoin="round">
+      <use xlink:href="#strand-b"/>
+      <use xlink:href="#strand-b" transform="translate(50 -30)"/>
+      <use xlink:href="#strand-b" transform="translate(120 40)"/>
+    </g>
+    <g id="hex-cluster" stroke="url(#light)" stroke-width="1.2" stroke-linejoin="round">
+      <polygon points="1400,30 1495,85 1495,195 1400,250 1305,195 1305,85"/>
+      <polygon points="1280,168 1334,199 1334,261 1280,292 1226,261 1226,199"/>
+      <polygon points="1520,242 1553,261 1553,299 1520,318 1487,299 1487,261"/>
+      <polygon points="180,730 241,765 241,835 180,870 119,835 119,765" stroke="url(#light-b)"/>
+    </g>
+    <g id="diamonds" stroke="url(#light-b)" stroke-width="1.1" stroke-linejoin="round">
+      <polygon points="150,90 200,140 150,190 100,140"/>
+      <polygon points="260,180 290,210 260,240 230,210"/>
+      <polygon points="1500,475 1545,520 1500,565 1455,520"/>
+      <polygon points="1420,610 1448,638 1420,666 1392,638"/>
+    </g>
+    <g id="triangles" stroke-width="1.2" stroke-linejoin="round">
+      <polygon points="90,300 190,180 300,320" stroke="#00ffff"/>
+      <polygon points="1450,640 1560,760 1390,850" stroke="#ff006e"/>
+      <polygon points="1180,120 1270,190 1170,260" stroke="#9956fc"/>
+    </g>
+    <g id="circuit" stroke="url(#light-b)" stroke-width="1.3" stroke-linejoin="round">
+      <path d="M80 890H360L430 820H620"/>
+      <path d="M430 820V725"/>
+      <path d="M620 820V765"/>
+      <path d="M530 820V880"/>
+      <rect x="76" y="886" width="8" height="8" fill="#00ffff" stroke="none"/>
+      <rect x="426" y="816" width="9" height="9" fill="#ff006e" stroke="none"/>
+      <rect x="426" y="721" width="7" height="7" fill="#00ffff" stroke="none"/>
+      <rect x="616" y="816" width="8" height="8" fill="#9956fc" stroke="none"/>
+      <rect x="617" y="761" width="6" height="6" fill="#ff006e" stroke="none"/>
+      <rect x="526" y="876" width="7" height="7" fill="#00ffff" stroke="none"/>
+    </g>
+    <g id="marks" stroke-width="2" stroke-linecap="square">
+      <path class="twinkle" d="M0 -7V7M-7 0H7" transform="translate(180 180)" stroke="#00ffff"/>
+      <path d="M0 -6V6M-6 0H6" transform="translate(320 240)" stroke="#ff006e"/>
+      <path class="twinkle" style="animation-delay:-2s" d="M0 -7V7M-7 0H7" transform="translate(240 340)" stroke="#9956fc"/>
+      <path d="M0 -5V5M-5 0H5" transform="translate(420 300)" stroke="#00ffff"/>
+      <path d="M0 -6V6M-6 0H6" transform="translate(90 420)" stroke="#ff006e"/>
+      <path d="M0 -7V7M-7 0H7" transform="translate(1350 420)" stroke="#00ffff"/>
+      <path class="twinkle" style="animation-delay:-3s" d="M0 -5V5M-5 0H5" transform="translate(1450 520)" stroke="#ff006e"/>
+      <path d="M0 -6V6M-6 0H6" transform="translate(1280 600)" stroke="#9956fc"/>
+      <path d="M0 -7V7M-7 0H7" transform="translate(700 90)" stroke="#00ffff"/>
+      <path d="M0 -5V5M-5 0H5" transform="translate(900 140)" stroke="#ff006e"/>
+    </g>
+  </defs>
+  <g class="current"><use xlink:href="#wave" transform="translate(-60 -58)" opacity=".8"/></g>
+  <g class="counter"><use xlink:href="#wave" transform="translate(-120 860) scale(1.15 -.88)" opacity=".4"/></g>
+  <g class="deep"><use xlink:href="#wave" transform="translate(-40 330) scale(1 .8)" opacity=".26"/></g>
+  <g opacity=".7"><use xlink:href="#wave-b" transform="translate(-80 30)"/></g>
+  <g class="spin" opacity=".5"><use xlink:href="#hex-cluster"/></g>
+  <g class="spin-rev" opacity=".5"><use xlink:href="#diamonds"/></g>
+  <use xlink:href="#triangles" opacity=".55"/>
+  <use xlink:href="#circuit" opacity=".75"/>
+  <use xlink:href="#marks"/>
+  <path d="M80 120L180 70L260 130L360 80" stroke="#00ffff" stroke-width="1.3" opacity=".45"/>
+  <rect x="1140" y="600" width="420" height="310" fill="url(#hatch)" mask="url(#hatch-mask)" opacity=".12"/>
+</svg>

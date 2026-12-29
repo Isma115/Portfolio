@@ -4,6 +4,8 @@
 /adaptar_oferta.txt
 
 # Archivos generados, revisiones y copias locales
+/dist/
+/.wrangler/
 /.cv-qa/
 /output/
 /tmp/

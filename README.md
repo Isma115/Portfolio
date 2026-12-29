@@ -14,6 +14,18 @@ Portfolio estático con cinco secciones: Inicio (nombre y Sobre mí juntos), Tec
 ## Uso
 
 Abre `frontend/home/index.html` en el navegador.
+
+## Despliegue en Cloudflare Pages (gratuito, vía GitHub)
+
+El proyecto está conectado a GitHub: cada push a `main` despliega solo
+en Cloudflare Pages (plan gratuito).
+
+- Build command: `node scripts/build.mjs`
+- Output directory: `dist`
+- `scripts/build.mjs` copia `frontend/home` y `frontend/shared` a
+  `dist/` (sin tests) y redirige `/` a `/home/`.
+- Despliegue manual alternativo: `node scripts/build.mjs` y
+  `npx wrangler pages deploy dist --project-name=ismael-moraleda-lopez`.
 # Portfolio
 
 En Windows, haz doble clic en `abrir-web.bat` para abrir la web en el navegador predeterminado.

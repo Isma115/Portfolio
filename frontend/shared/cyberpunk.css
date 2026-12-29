@@ -1,59 +1,36 @@
 /* region Estilos compartidos: identidad cyberpunk */
 @font-face {
-  font-family: "Space Grotesk";
-  src: url("./fonts/space-grotesk-latin.woff2") format("woff2");
+  font-family: "Space Mono";
+  src: url("./fonts/spacemono.woff2") format("woff2");
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: "Chakra Petch";
-  src: url("./fonts/chakra-petch-bold.woff2") format("woff2");
+  font-family: "Orbitron";
+  src: url("./fonts/orbitron.woff2") format("woff2");
   font-style: normal;
-  font-weight: 700;
-  font-display: block;
+  font-weight: 900;
+  font-display: swap;
 }
 :root {
-  --cyber-display: "Chakra Petch", var(--cyber-mono);
-  --cyber-cyan: #65e5ed;
-  --cyber-blue: #7ba8ff;
-  --cyber-amber: #f7ca78;
-  --cyber-glass: rgba(10, 27, 40, 0.4);
-  --cyber-mono: ui-monospace, Consolas, monospace;
-  --ink: #ecf5fa;
-  --muted: #9baebf;
-  --canvas: #04090f;
-  --trails-visibility: 0.8;
+  --cyber-display: "Orbitron", var(--cyber-mono);
+  --cyber-cyan: #00ffff;
+  --cyber-blue: #00ffff;
+  --cyber-amber: #ff006e;
+  --cyber-glass: #20083199;
+  --cyber-mono: "Space Mono", monospace;
+  --ink: #faf6ff;
+  --muted: #beb3ce;
+  --canvas: #0a0014;
 }
-/* inherits:false: solo el fondo del body usa estos colores; heredarlos obligaba a recalcular
-   los estilos de toda la pagina en cada frame de la transicion entre secciones. */
-@property --ambient-primary { syntax: "<color>"; inherits: false; initial-value: rgba(0, 153, 187, 0.13); }
-@property --ambient-secondary { syntax: "<color>"; inherits: false; initial-value: rgba(30, 80, 186, 0.14); }
-body {
-  background: radial-gradient(ellipse at 0% 8%, var(--ambient-primary), transparent 36%),
-    radial-gradient(ellipse at 100% 72%, var(--ambient-secondary), transparent 40%), #04090f;
-  background-attachment: fixed;
-  transition: --ambient-primary 900ms ease, --ambient-secondary 900ms ease;
-}
-body[data-section="about"] { --ambient-primary: rgba(45, 212, 191, 0.13); --ambient-secondary: rgba(31, 168, 146, 0.14); }
-body[data-section="skills"] { --ambient-primary: rgba(161, 230, 90, 0.13); --ambient-secondary: rgba(33, 201, 139, 0.14); }
-body[data-section="projects"] { --ambient-primary: rgba(168, 85, 247, 0.13); --ambient-secondary: rgba(117, 84, 196, 0.14); }
-body[data-section="experience"] { --ambient-primary: rgba(255, 138, 143, 0.13); --ambient-secondary: rgba(224, 38, 63, 0.14); }
-body[data-section="contact"] { --ambient-primary: rgba(244, 114, 182, 0.13); --ambient-secondary: rgba(224, 93, 159, 0.14); }
-@media (prefers-reduced-motion: reduce) {
-  body { transition: none; }
-}
-body.is-home-active { --topography-visibility: 0.34; }
+body { background: var(--canvas); }
 body::before {
-  background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(160, 223, 244, 0.04) 3px 4px);
-  opacity: 0.2;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, #d6bef00a 3px 4px);
+  opacity: 1;
+  z-index: 125;
 }
-body::after {
-  border: 0;
-  background: linear-gradient(90deg, rgba(101, 229, 237, 0.45), transparent) 24px 0 / 110px 1px no-repeat,
-    linear-gradient(270deg, rgba(123, 168, 255, 0.35), transparent) calc(100% - 24px) 100% / 110px 1px no-repeat;
-  box-shadow: inset 0 0 90px rgba(0, 8, 15, 0.25);
-}
+body::after { border: none; box-shadow: none; }
 ::selection { background: rgba(56, 188, 211, 0.3); color: #fff; }
 .portfolio-container { overflow-x: clip; }
 
@@ -294,7 +271,7 @@ body.is-menu-open .top-menu__item, body.is-home-active.is-menu-open .top-menu__i
 }
 .skills-specialties { gap: 0; padding: clamp(22px, 3vw, 34px); }
 .skills-group { padding: 0; background: none; backdrop-filter: none; }
-.skills-group + .skills-group { padding-left: 20px; border-left: 1px solid rgba(140, 233, 204, 0.14); }
+.skills-group + .skills-group { padding-left: 20px; }
 .skills-specialties .skills-group--wide {
   grid-column: 1 / -1;
   padding: 18px 0 0;

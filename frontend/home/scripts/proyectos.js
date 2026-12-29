@@ -2,19 +2,6 @@
 const projectsCarousel = document.querySelector(".projects-carousel");
 if (projectsCarousel) {
   projectsCarousel.classList.add("is-enhanced");
-
-  const projectsTrack = projectsCarousel.querySelector(".projects-track");
-  projectsTrack?.addEventListener("wheel", (event) => {
-    if (event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-
-    event.preventDefault();
-    const multiplier = event.deltaMode === WheelEvent.DOM_DELTA_LINE
-      ? 16
-      : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
-        ? window.innerHeight
-        : 1;
-    window.scrollBy({ top: event.deltaY * multiplier, behavior: "instant" });
-  }, { passive: false });
 }
 // endregion
 
@@ -22,12 +9,36 @@ if (projectsCarousel) {
 const selectableProjects = projectsCarousel?.querySelectorAll(".project-preview") ?? [];
 if (selectableProjects.length) projectsCarousel.classList.add("is-selectable");
 function selectProject(selected) {
+  if (!selected && ![...selectableProjects].some(card => card.classList.contains("is-selected"))) return;
+  const animate = globalThis.matchMedia?.("(min-width: 651px) and (prefers-reduced-motion: no-preference)").matches;
+  const cards = animate ? [...selectableProjects] : [];
+  const before = cards.map(card => card.getBoundingClientRect());
+
   selectableProjects.forEach((project) => {
     const active = project === selected;
     project.classList.toggle("is-selected", active);
     const button = project.querySelector(".project-preview__toggle");
     button.setAttribute("aria-expanded", String(active));
     button.firstElementChild.textContent = active ? "Ocultar descripción" : "Ver descripción";
+  });
+
+  cards.forEach(card => {
+    for (const animation of card.parentElement.getAnimations({ subtree: true })) {
+      if (animation.id === "project-move") animation.cancel();
+    }
+  });
+  const after = cards.map(card => card.getBoundingClientRect());
+  cards.forEach((card, index) => {
+    const from = before[index];
+    const to = after[index];
+    if (!to.width || !to.height) return;
+    const timing = { id: "project-move", duration: 950, easing: "cubic-bezier(0.35, 0, 0.15, 1)" };
+    // Mantener la cuadrícula estable mientras cambia el tamaño real de la tarjeta.
+    card.parentElement.animate({ height: [`${to.height}px`, `${to.height}px`] }, timing);
+    card.animate([
+      { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)`, width: `${from.width}px`, height: `${from.height}px` },
+      { transform: "none", width: `${to.width}px`, height: `${to.height}px` }
+    ], timing);
   });
 }
 

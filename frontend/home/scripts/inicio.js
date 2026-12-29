@@ -11,8 +11,8 @@
     ? Promise.resolve()
     : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
   const fontsLoaded = Promise.all([
-    document.fonts.load('700 1em "Chakra Petch"'),
-    document.fonts.load('400 1em "Space Grotesk"'),
+    document.fonts.load('900 1em "Orbitron"'),
+    document.fonts.load('400 1em "Space Mono"'),
   ]).catch(() => {});
 
   const imagesLoaded = Promise.all(
@@ -20,9 +20,13 @@
   );
 
   Promise.all([minimumDelay, pageLoaded, fontsLoaded, imagesLoaded]).then(() => {
+    if (!document.documentElement.classList.contains("is-loading")) return;
     window.clearTimeout(window.portfolioIntroFallback);
     delete window.portfolioIntroFallback;
     document.documentElement.classList.remove("is-loading", "intro-running");
+    if (document.body.dataset.section === "home" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      animateSectionContent(document.getElementById("home"), 1);
+    }
   });
 })();
 // endregion

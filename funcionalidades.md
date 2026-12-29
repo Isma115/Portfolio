@@ -28,16 +28,18 @@ Nombre, especialidad, descripción, formación, acciones, enlaces sociales y fot
 Sección `#skills` con nombres e iconos. Herramientas en «Ver todas las herramientas», accesible con teclado y sin JavaScript.
 
 - region Componente Home | Seccion | Tecnologias y herramientas compactas
-- region Componente Home | Estilos | Experiencia y tecnologias compactas
+- region Componente Home | Estilos | Tecnologias ampliadas
 - region Componente Home | Funcionalidad | Entrada escalonada de componentes
 
 ## Vista Home: Experiencia
 
-Sección `#experience` con dos aportaciones visibles por empleo y descripciones completas en «Ver detalles».
+Sección `#experience` con dos tarjetas que muestran empresa, puesto, fechas y resumen. La tarjeta elegida se amplía dentro de la sección y revela sus aportaciones por bloques. La otra se compacta para poder cambiar entre empleos.
 
-- region Componente Home | Seccion | Experiencia resumida
-- region Componente Home | Estilos | Experiencia y tecnologias compactas
+- region Componente Home | Seccion | Experiencia
+- region Componente Home | Estilos | Experiencia
 - region Componente Home | Funcionalidad | Entrada escalonada de componentes
+- region Componente Home | Funcionalidad | Fichas de experiencia
+- region Componente Home | Funcionalidad | Navegacion por rueda y gestos
 
 ## Vista Home: Contacto
 

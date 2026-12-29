@@ -48,22 +48,6 @@ sectionContents.forEach((content) => {
 
 // region Componente Home | Funcionalidad | Pausa de secciones fuera de pantalla
 const navigationSections = Array.from(document.querySelectorAll(".portfolio-container > section"));
-// Botón para volver a la sección anterior (en todas menos en la portada)
-navigationSections.slice(1).forEach((section, index) => {
-  const zone = document.createElement("div");
-  zone.className = "section-up-zone";
-  const button = document.createElement("button");
-  button.className = "section-up-button";
-  button.type = "button";
-  button.setAttribute("aria-label", "Ir a la sección anterior");
-  button.innerHTML = '<span aria-hidden="true"></span>';
-  button.addEventListener("click", () => navigationSections[index].scrollIntoView({
-    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    block: "start"
-  }));
-  zone.appendChild(button);
-  section.prepend(zone);
-});
 // Marca las secciones fuera de pantalla para pausar sus animaciones infinitas (ver animaciones.css)
 if ("IntersectionObserver" in window) {
   const offscreenObserver = new IntersectionObserver((entries) => {

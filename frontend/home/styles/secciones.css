@@ -448,7 +448,6 @@
   display: grid;
   gap: 4px;
   padding-left: 12px;
-  border-left: 2px solid var(--section-accent-soft);
   font-size: 0.88rem;
   line-height: 1.55;
 }
@@ -765,18 +764,6 @@
 
 .experience-card__list li + li {
   margin-top: 10px;
-}
-
-.experience-card__list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.82em;
-  width: 14px;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #7be3f0, rgba(123, 227, 240, 0.15));
-  box-shadow: 0 0 8px rgba(123, 227, 240, 0.55);
 }
 
 .experience-card__list strong {

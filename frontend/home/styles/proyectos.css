@@ -37,6 +37,14 @@
 @media (max-width: 1000px) {
   .projects-carousel.is-enhanced .projects-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (min-width: 651px) {
+  .projects-track:not(:has(.is-selected)) {
+    align-items: stretch;
+    grid-auto-rows: 1fr;
+  }
+  .projects-track:not(:has(.is-selected)) > .project-slot { display: grid; }
+  .projects-track:not(:has(.is-selected)) .project-preview__link { margin-top: 0; }
+}
 .projects-track::-webkit-scrollbar { display: none; }
 .projects-track:focus-visible { outline: 2px solid #63dbe8; outline-offset: 4px; }
 .project-slot { position: relative; min-width: 0; }
@@ -162,6 +170,38 @@
     0 20px 100px 24px rgba(var(--project-glow), 0.22);
 }
 .projects-track:has(.is-selected) .project-preview:not(.is-selected) { opacity: 0.5; }
+@media (min-width: 651px) {
+  .projects-track .project-preview { overflow: clip; }
+  .projects-carousel .projects-track:has(.is-selected) {
+    grid-template-columns: 1fr 75%;
+    grid-template-rows: repeat(2, 1fr);
+  }
+  .project-slot:has(.is-selected) {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  .projects-track:has(.is-selected) .project-preview {
+    height: 100%;
+  }
+  .projects-track:has(.is-selected) .project-preview__cover {
+    min-height: 100px;
+    flex: 1;
+  }
+  .projects-track:has(.is-selected) .project-preview__cover img {
+    width: auto;
+    max-width: 75%;
+    max-height: 90px;
+  }
+  .projects-track:has(.is-selected) .project-preview:not(.is-selected) {
+    .project-preview__content { flex: none; padding: 14px 6px; gap: 0; }
+    .project-preview__title { font-size: clamp(0.9rem, 1.6vw, 1.3rem); }
+    .project-preview__toggle { margin: 0; }
+    .project-preview__reveal, .project-preview__link { display: none; }
+  }
+  .project-preview.is-selected .project-preview__description {
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+}
 @media (hover: hover) and (pointer: fine) {
   .projects-track .project-preview:hover:not(.is-selected) {
     background-color: rgba(var(--project-glow), 0.16);
@@ -188,14 +228,24 @@
   min-height: 0;
   overflow: hidden;
 }
-/* Primero se abre la tarjeta (500 ms) y despues cada palabra aparece entera, una tras otra, con fade in. */
+@media (min-width: 651px) {
+  .projects-carousel.is-selectable .project-preview__reveal { transition: none; }
+  .projects-track { container-type: inline-size; }
+  .project-preview.is-selected .project-preview__content { flex: none; align-self: center; width: 75cqw; }
+}
 .projects-carousel.is-selectable .project-preview__word {
   opacity: 0;
   transition: opacity 120ms ease-out;
 }
 .projects-carousel.is-selectable .project-preview.is-selected .project-preview__word {
   opacity: 1;
-  transition: opacity 110ms ease-out calc(300ms + var(--word-index, 0) * 28ms);
+  transition: opacity 220ms ease-out calc(300ms + var(--word-index, 0) * 12ms);
+}
+@media (min-width: 651px) and (prefers-reduced-motion: no-preference) {
+  .projects-carousel.is-selectable .project-preview.is-selected .project-preview__word {
+    animation: project-word 250ms ease-out calc(720ms + var(--word-index, 0) * 12ms) backwards;
+  }
+  @keyframes project-word { from { opacity: 0; } }
 }
 @media (hover: hover) and (pointer: fine) {
   .projects-track { align-items: stretch; }
