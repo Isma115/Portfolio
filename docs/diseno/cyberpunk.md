@@ -2,7 +2,7 @@
 
 Home carga `frontend/shared/cyberpunk.css` después de sus estilos propios. Esta hoja define el acabado común sin concentrar los estilos funcionales de cada sección.
 
-La portada presenta el nombre en tres líneas, alineado a la izquierda, con una gráfica diagonal y un acento segmentado. Conserva la aparición independiente de cada palabra y las sombras temporales azul oscuro y rojo. Los títulos utilizan Chakra Petch, alojada localmente en `frontend/shared/fonts` junto con su licencia SIL OFL, para que la nueva tipografía no dependa de una conexión externa.
+La portada presenta el nombre en tres líneas, alineado a la izquierda, con una gráfica diagonal y un acento segmentado. Conserva la aparición independiente de cada palabra y las sombras temporales azul oscuro y rojo. Los títulos utilizan Orbitron y los elementos monoespaciados usan Space Mono. Ambas fuentes se sirven desde `frontend/shared/fonts` junto con sus licencias.
 
 La identidad combina negro azulado, cian y azul eléctrico, con verde y ámbar para distinguir secciones. Utiliza superficies translúcidas y rectas, detalles monoespaciados, acentos segmentados y una textura estática tenue. Las portadas de los proyectos incorporan una cuadrícula y diagonales, manteniendo los iconos centrados. El texto principal conserva colores claros y legibles. Los códigos y símbolos mantienen su baja opacidad y no se añaden animaciones decorativas.
 

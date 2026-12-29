@@ -17,7 +17,7 @@
 
 ## Vista Home: Inicio y Sobre mí
 
-Nombre, especialidad, descripción, formación, acciones, enlaces sociales y fotografía en una única presentación compacta. Se mantiene el ancla interna `#about`, la entrada original del nombre y una sola flecha hacia Tecnologías y herramientas.
+Nombre, especialidad, acciones y enlaces sociales en una única presentación compacta. Se mantiene el ancla interna `#about`, la entrada original del nombre y una sola flecha hacia Tecnologías y herramientas.
 
 - region Componente Home | Seccion | Presentacion unificada
 - region Componente Home | Estilos | Inicio y Sobre mi compactos
@@ -64,23 +64,6 @@ Cinco apartados: Inicio y Sobre mí juntos, Tecnologías, Proyectos, Experiencia
 ## Inicio de la web en Windows
 
 - region Inicio web: abrir la pagina principal (`abrir-web.bat`)
-
-## Vista Home: fragmentos de código de fondo
-
-- Escritura por letras, cambio de fragmento y fundido recuperados, con posiciones relativas sin medir el layout.
-
-- region Componente Home | Codigo de Componente | Fragmentos de codigo de fondo
-- region Componente Home | Estilos | Fragmentos de codigo de fondo
-- region Componente Home | Funcionalidad | Escritura de codigo de fondo
-
-## Vista Home: dibujos de fondo por sección
-
-- Movimiento de luces, partículas e ilustraciones recuperado; canvas limitado a 1280 px y pausado solo al ocultar la pestaña o reducir movimiento.
-
-- region Componente Home | Codigo de Componente | Atmosfera por seccion
-- region Componente Home | Estilos | Atmosfera por seccion
-- region Componente Home | Estilos | Ilustraciones de trazo por seccion
-- El dibujo de Proyectos se reutiliza en las portadas de los iconos desde `frontend/home/assets/projects-background.svg`, con estilos en `frontend/shared/cyberpunk.css`.
 
 ## Vista Home: introducción de carga
 

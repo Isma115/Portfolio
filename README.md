@@ -8,7 +8,7 @@ Portfolio estático con cinco secciones: Inicio (nombre y Sobre mí juntos), Tec
 - `frontend/home/home.css` y `frontend/home/styles/`: estilos organizados por responsabilidad.
 - `frontend/home/home.js` y `frontend/home/scripts/`: navegacion, animaciones y fondo.
 - `docs/home/arquitectura.md`: organizacion y carga de la vista Home.
-- `frontend/home/assets/`: imagenes SVG representativas de cada seccion.
+- `frontend/home/assets/`: imágenes de proyectos y elementos gráficos de la portada.
 - `funcionalidades.md`: mapa de funcionalidades y regiones de codigo.
 
 ## Uso
