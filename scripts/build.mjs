@@ -1,6 +1,6 @@
-// Build para Cloudflare Pages: copia frontend/ a dist/ sin tests ni
-// archivos locales, y redirige la raiz a /home/ (donde vive index.html).
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+// Build para Cloudflare Pages: genera dist/ con la home en la raiz
+// (index.html en /, assets/ y shared/), sin tests ni archivos locales.
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const root = process.cwd();
@@ -17,7 +17,7 @@ if (!existsSync(join(frontend, "home", "index.html"))) {
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 
-cpSync(join(frontend, "home"), join(dist, "home"), {
+cpSync(join(frontend, "home"), dist, {
   recursive: true,
   filter: isPublishable,
 });
@@ -26,5 +26,20 @@ cpSync(join(frontend, "shared"), join(dist, "shared"), {
   filter: isPublishable,
 });
 
-writeFileSync(join(dist, "_redirects"), "/ /home/ 301\n", "utf8");
-console.log("Build listo en dist/ (raiz -> /home/)");
+// La home pasa de frontend/home/ a la raiz de dist/: ../shared/ -> ./shared/
+const indexPath = join(dist, "index.html");
+writeFileSync(
+  indexPath,
+  readFileSync(indexPath, "utf8").replaceAll("../shared/", "./shared/"),
+  "utf8",
+);
+
+// cyberpunk.css referenciaba ../home/assets/; en dist assets/ cuelga de la raiz.
+const cyberpunkPath = join(dist, "shared", "cyberpunk.css");
+writeFileSync(
+  cyberpunkPath,
+  readFileSync(cyberpunkPath, "utf8").replaceAll("../home/assets/", "../assets/"),
+  "utf8",
+);
+
+console.log("Build listo en dist/ (index.html en la raiz)");

@@ -22,8 +22,8 @@ en Cloudflare Pages (plan gratuito).
 
 - Build command: `node scripts/build.mjs`
 - Output directory: `dist`
-- `scripts/build.mjs` copia `frontend/home` y `frontend/shared` a
-  `dist/` (sin tests) y redirige `/` a `/home/`.
+- `scripts/build.mjs` copia `frontend/home` a la raíz de `dist/` y
+  `frontend/shared` a `dist/shared/` (sin tests), ajustando las rutas.
 - Despliegue manual alternativo: `node scripts/build.mjs` y
   `npx wrangler pages deploy dist --project-name=ismael-moraleda-lopez`.
 # Portfolio
