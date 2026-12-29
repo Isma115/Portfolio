@@ -118,7 +118,7 @@ body {
   /* Fondo atenuado: la ilustracion se mantiene visible sin dominar la pagina */
   opacity: .16;
   filter: saturate(.55);
-  background: url("../assets/ondas.svg?v=6") center / 100% 100% no-repeat;
+  background: url("../assets/ondas.svg?v=7") center / 100% 100% no-repeat;
   mask-image: radial-gradient(ellipse at center, transparent 16%, #0002 43%, #000 76%);
 }
 /* Segunda capa de formas: una geometria distinta por seccion, fundida en los bordes */
@@ -178,13 +178,6 @@ body[data-section="experience"] {
 body[data-section="contact"] {
   background: radial-gradient(ellipse at 50% 108%, #3d0a2e, transparent 58%), radial-gradient(ellipse at 92% 8%, #33082b, transparent 48%), #0a0014;
   background-attachment: fixed;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .portfolio-container::before { animation: ondas 36s ease-in-out infinite alternate; }
-  @keyframes ondas {
-    from { transform: translate(-2%, -3%) scale(1.02); }
-    to { transform: translate(2%, 3%) scale(1.08); }
-  }
 }
 .presentation-layout { width: 100%; }
 .section-home .hero-center,

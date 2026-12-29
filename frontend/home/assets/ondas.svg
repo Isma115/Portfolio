@@ -1,32 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 960" preserveAspectRatio="none" fill="none">
-  <style>
-    @media (prefers-reduced-motion: no-preference) {
-      #peak { animation: peak-morph 30s ease-in-out infinite alternate; }
-      #steps { animation: steps-morph 38s ease-in-out -6s infinite alternate-reverse; }
-      .current { animation: drift 36s ease-in-out infinite alternate; }
-      .counter { animation: drift 26s ease-in-out -5s infinite alternate-reverse; }
-      .deep { animation: drift 44s ease-in-out -8s infinite alternate; }
-      .spin { animation: spin 70s linear infinite; transform-box: fill-box; transform-origin: center; }
-      .spin-rev { animation: spin-rev 95s linear infinite; transform-box: fill-box; transform-origin: center; }
-      .twinkle { animation: twinkle 5s ease-in-out infinite alternate; }
-    }
-    @keyframes peak-morph {
-      to { d: path("M-200 360L150 260L320 160L520 340L700 220L900 400L1100 260L1300 440L1500 300L1820 380"); }
-    }
-    @keyframes steps-morph {
-      to { d: path("M-200 680H180V720H480V630H800V710H1110V640H1410V720H1820"); }
-    }
-    @keyframes drift {
-      from { transform: translate(-36px, -46px); }
-      to { transform: translate(42px, 52px); }
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes spin-rev { to { transform: rotate(-360deg); } }
-    @keyframes twinkle {
-      from { opacity: .3; }
-      to { opacity: .9; }
-    }
-  </style>
   <defs>
     <linearGradient id="light" x2="1" y2="0">
       <stop stop-color="#00ffff"/>
@@ -106,24 +78,24 @@
       <rect x="526" y="876" width="7" height="7" fill="#00ffff" stroke="none"/>
     </g>
     <g id="marks" stroke-width="2" stroke-linecap="square">
-      <path class="twinkle" d="M0 -7V7M-7 0H7" transform="translate(180 180)" stroke="#00ffff"/>
+      <path d="M0 -7V7M-7 0H7" transform="translate(180 180)" stroke="#00ffff"/>
       <path d="M0 -6V6M-6 0H6" transform="translate(320 240)" stroke="#ff006e"/>
-      <path class="twinkle" style="animation-delay:-2s" d="M0 -7V7M-7 0H7" transform="translate(240 340)" stroke="#9956fc"/>
+      <path d="M0 -7V7M-7 0H7" transform="translate(240 340)" stroke="#9956fc"/>
       <path d="M0 -5V5M-5 0H5" transform="translate(420 300)" stroke="#00ffff"/>
       <path d="M0 -6V6M-6 0H6" transform="translate(90 420)" stroke="#ff006e"/>
       <path d="M0 -7V7M-7 0H7" transform="translate(1350 420)" stroke="#00ffff"/>
-      <path class="twinkle" style="animation-delay:-3s" d="M0 -5V5M-5 0H5" transform="translate(1450 520)" stroke="#ff006e"/>
+      <path d="M0 -5V5M-5 0H5" transform="translate(1450 520)" stroke="#ff006e"/>
       <path d="M0 -6V6M-6 0H6" transform="translate(1280 600)" stroke="#9956fc"/>
       <path d="M0 -7V7M-7 0H7" transform="translate(700 90)" stroke="#00ffff"/>
       <path d="M0 -5V5M-5 0H5" transform="translate(900 140)" stroke="#ff006e"/>
     </g>
   </defs>
-  <g class="current"><use xlink:href="#wave" transform="translate(-60 -58)" opacity=".8"/></g>
-  <g class="counter"><use xlink:href="#wave" transform="translate(-120 860) scale(1.15 -.88)" opacity=".4"/></g>
-  <g class="deep"><use xlink:href="#wave" transform="translate(-40 330) scale(1 .8)" opacity=".26"/></g>
+  <use xlink:href="#wave" transform="translate(-60 -58)" opacity=".8"/>
+  <use xlink:href="#wave" transform="translate(-120 860) scale(1.15 -.88)" opacity=".4"/>
+  <use xlink:href="#wave" transform="translate(-40 330) scale(1 .8)" opacity=".26"/>
   <g opacity=".7"><use xlink:href="#wave-b" transform="translate(-80 30)"/></g>
-  <g class="spin" opacity=".5"><use xlink:href="#hex-cluster"/></g>
-  <g class="spin-rev" opacity=".5"><use xlink:href="#diamonds"/></g>
+  <use xlink:href="#hex-cluster" opacity=".5"/>
+  <use xlink:href="#diamonds" opacity=".5"/>
   <use xlink:href="#triangles" opacity=".55"/>
   <use xlink:href="#circuit" opacity=".75"/>
   <use xlink:href="#marks"/>

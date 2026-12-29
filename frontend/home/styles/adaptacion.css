@@ -55,8 +55,6 @@
     border-radius: 0;
     background: rgba(4, 9, 14, 0.94);
     box-shadow: -20px 0 42px rgba(0, 0, 0, 0.45);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     overflow-y: auto;
     overflow-x: hidden;
     scrollbar-width: none;
